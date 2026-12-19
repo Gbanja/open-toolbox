@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Toolbox Codebook</title>
+<style>
+:root {
+  --bg: #eef0f5; --surface: #f8f9fb; --surface-2: #e6e9f0; --text: #1d2233; --muted: #525a6e; --faint: #7a8296; --border: #d6dbe5;
+  --accent: #5b4de6; --accent-text: #4535cc; --accent-soft: rgba(91, 77, 230, .11); --good: #1f9d68; --bad: #d14343;
+  --code-bg: #141826; --code-text: #e6e9f2; --code-kw: #c3a6ff; --code-str: #9ee0a8; --code-com: #7f88a6; --code-num: #ffc58a;
+  --shadow: 0 1px 2px rgba(29, 34, 51, .05), 0 8px 24px rgba(29, 34, 51, .07);
+  --radius: 14px; --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0b0d14; --surface: #131722; --surface-2: #1a1f2d; --text: #eceef6; --muted: #a3a9be; --faint: #737a92; --border: #252b3b;
+  --accent: #8b7dff; --accent-text: #ab9fff; --accent-soft: rgba(139, 125, 255, .15); --good: #3cc58b; --bad: #ff7676;
+  --code-bg: #0d1019; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16.5px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+code { font-family: var(--mono); font-size: .88em; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; }
+button { font: inherit; color: inherit; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 14px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
+nav.toc { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 20px 14px; border-right: 1px solid var(--border); background: var(--surface); }
+.toc .brand { font-weight: 800; font-size: 17px; margin: 0 6px 12px; }
+.toc a { display: flex; gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: 9px; color: var(--muted); text-decoration: none; font-size: 14.5px; }
+.toc a:hover { background: var(--surface-2); color: var(--text); }
+.toc a.on { background: var(--accent-soft); color: var(--accent-text); font-weight: 650; }
+.toc a .num { color: var(--faint); font-size: 12px; min-width: 18px; }
+.toc a.read::after { content: "✓"; margin-left: auto; color: var(--good); font-size: 12px; }
+.toc .tools { display: grid; gap: 8px; margin: 14px 6px 0; }
+.progress { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.small { font-size: 13px; } .muted { color: var(--muted); } .faint { color: var(--faint); }
+main { min-width: 0; padding: 0 32px 80px; }
+.topbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; padding: 12px 0; background: linear-gradient(var(--bg) 70%, transparent); }
+.search { flex: 1; min-width: 0; position: relative; }
+.search input { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.results { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); max-height: 60vh; overflow: auto; display: none; }
+.results.open { display: block; }
+.results a { display: block; padding: 9px 14px; text-decoration: none; color: var(--text); border-bottom: 1px solid var(--border); }
+.results a:hover, .results a:focus { background: var(--accent-soft); }
+.results a span { display: block; font-size: 12.5px; color: var(--faint); }
+.menu-btn { display: none; }
+.wrap { max-width: 980px; margin: 0 auto; }
+.hero { padding: 40px 0 26px; }
+.hero .eyebrow { color: var(--accent-text); font-weight: 700; font-size: 13.5px; letter-spacing: .02em; }
+.hero h1 { font-size: clamp(32px, 5vw, 52px); margin: 10px 0 8px; font-weight: 800; }
+.hero p { font-size: 18.5px; color: var(--muted); max-width: 720px; margin: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.facts div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; min-width: 120px; }
+.facts b { display: block; font-size: 24px; } .facts span { color: var(--faint); font-size: 13px; }
+section.chapter { padding: 34px 0 10px; border-top: 1px solid var(--border); }
+section.chapter > header .eyebrow { color: var(--accent-text); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+section.chapter > header h2 { font-size: clamp(25px, 3.4vw, 33px); margin: 6px 0 6px; }
+section.chapter > header p { color: var(--muted); font-size: 17px; margin: 0 0 16px; max-width: 760px; }
+.prose { max-width: 780px; } .prose h3 { margin: 26px 0 6px; font-size: 19px; }
+.prose table, .sheet table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 9px 11px; border-bottom: 1px solid var(--border); }
+.prose th { background: var(--surface-2); }
+.tbl { overflow-x: auto; }
+.sheet, .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.sheet { padding: 18px 20px; margin: 14px 0; }
+.callout { background: var(--accent-soft); border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
+figure.diagram { margin: 16px 0; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+figure.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+figure.diagram figcaption { color: var(--faint); font-size: 13.5px; text-align: center; margin-top: 8px; }
+.svg-box { fill: var(--surface-2); stroke: var(--border); } .svg-accent { fill: var(--accent-soft); stroke: var(--accent); }
+.svg-text { fill: var(--text); font: 600 13px var(--font); } .svg-sub { fill: var(--muted); font: 12px var(--font); } .svg-line { stroke: var(--faint); fill: none; stroke-width: 1.6; }
+pre { position: relative; background: var(--code-bg); color: var(--code-text); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font: 13.5px/1.6 var(--mono); margin: 12px 0; }
+pre .copy { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 3px 9px; font-size: 12px; cursor: pointer; }
+.k { color: var(--code-kw); } .s { color: var(--code-str); } .c { color: var(--code-com); font-style: italic; } .n { color: var(--code-num); }
+.snip { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.snip .ln { color: #5d6684; text-align: right; padding-right: 12px; user-select: none; }
+.snip .ln button { all: unset; cursor: pointer; color: #1a1d29; background: var(--accent); border-radius: 50%; width: 17px; height: 17px; display: inline-grid; place-items: center; font: 700 10px var(--font); }
+.note { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 8px; margin: 8px 0; font-size: 14.5px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+.chip { border: 1px solid var(--border); background: var(--surface); padding: 5px 12px; border-radius: 99px; cursor: pointer; font-size: 13.5px; }
+.chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.atlas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.fcard { text-align: left; padding: 14px 16px; cursor: pointer; display: grid; gap: 4px; }
+.fcard:hover { border-color: var(--accent); }
+.fcard .path { font: 12.5px var(--mono); color: var(--faint); overflow-wrap: anywhere; }
+.fcard .ttl { font-weight: 700; } .fcard .meta { display: flex; justify-content: space-between; color: var(--faint); font-size: 12.5px; }
+.fcard.seen .ttl::after { content: " ✓"; color: var(--good); }
+dialog.file { width: min(860px, calc(100vw - 24px)); max-height: calc(100vh - 32px); border: 1px solid var(--border); border-radius: 18px; padding: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+dialog.file::backdrop { background: rgba(10, 12, 20, .55); }
+.fd-head { position: sticky; top: 0; background: var(--surface); padding: 16px 20px 10px; border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-start; }
+.fd-body { padding: 6px 20px 20px; }
+.fd-body h4 { margin: 18px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); }
+.fns { display: grid; gap: 6px; } .fns div { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: 10px; font-size: 14.5px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; }
+.journey { padding: 18px 20px; }
+.steps-bar { display: flex; gap: 6px; margin: 10px 0 14px; flex-wrap: wrap; }
+.steps-bar button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; font-weight: 700; font-size: 13px; }
+.steps-bar button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.gloss div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.gloss b { display: block; margin-bottom: 2px; }
+.quiz .q { padding: 16px 18px; margin-bottom: 12px; }
+.quiz .opts { display: grid; gap: 8px; margin-top: 10px; }
+.quiz .opts button { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; }
+.quiz .opts button.right { border-color: var(--good); background: rgba(31, 157, 104, .14); }
+.quiz .opts button.wrong { border-color: var(--bad); background: rgba(209, 67, 67, .12); }
+.history { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }
+.history li { position: relative; padding: 0 0 18px 22px; }
+.history li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.history time { color: var(--faint); font-size: 13px; } .history p { margin: 2px 0 0; color: var(--muted); }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--faint); font-size: 13.5px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav.toc { position: fixed; inset: 0 auto 0 0; width: min(300px, 86vw); z-index: 20; transform: translateX(-102%); transition: transform .2s; box-shadow: var(--shadow); }
+  nav.toc.open { transform: none; }
+  .menu-btn { display: inline-flex; }
+  main { padding: 0 16px 60px; }
+  .fns div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media print {
+  nav.toc, .topbar, .copy, .filters { display: none !important; }
+  .layout { display: block; } main { padding: 0; }
+  section.chapter { break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Chapters"></nav>
+  <main>
+    <div class="topbar">
+      <button class="btn menu-btn" id="menu" aria-label="Open chapters" aria-expanded="false">☰ Chapters</button>
+      <div class="search"><input id="q" type="search" placeholder="Search files, functions, terms…" aria-label="Search the codebook" autocomplete="off"><div class="results" id="results" role="listbox"></div></div>
+      <button class="btn" id="theme" aria-label="Switch light or dark theme">◐</button>
+    </div>
+    <div class="wrap" id="book"></div>
+  </main>
+</div>
+<dialog class="file" id="filedlg" aria-labelledby="fd-title"></dialog>
+
+<!-- All content lives in this JSON block. Build it from codebook.json with scripts/build_codebook.py. -->
+<script type="application/json" id="codebook-data">{"meta": {"project": "Open Toolbox", "owner": "Gbanjah Campbell", "headline": "How Open Toolbox works", "tagline": "A plain-language guide to a one-file, searchable library of free tools.", "version": "v1.0.0 (first commit)", "accent": "#e0115f", "generated": "2026-12-19"}, "groups": {"core": "The page", "docs": "Docs", "tools": "Project files"}, "chapters": [{"id": "start", "title": "Start here", "lead": "What Open Toolbox is and how to read this book.", "html": "<p>Open Toolbox is a single web page, <code>index.html<\/code>, that lists free open-source tools by category. Visitors search, filter by category or license, open a row to see why a tool fits and how to earn with it, and save favourites.<\/p><div class=\"callout\">There is no server, database or build step. Everything (data, styles and code) lives in one file, so it runs from GitHub Pages or by double-clicking it.<\/div>"}, {"id": "big-picture", "title": "The big picture", "lead": "Data in, filtered list out.", "html": "<figure class=\"diagram\"><svg viewBox=\"0 0 600 150\" role=\"img\" aria-label=\"CATS data feeds rows(), which feeds draw(), which renders the list\"><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" class=\"svg-sub\"/><\/marker><\/defs><rect class=\"svg-box\" x=\"10\" y=\"45\" width=\"160\" height=\"60\" rx=\"12\"/><text class=\"svg-text\" x=\"90\" y=\"72\" text-anchor=\"middle\">CATS array<\/text><text class=\"svg-sub\" x=\"90\" y=\"90\" text-anchor=\"middle\">all tool data<\/text><path class=\"svg-line\" d=\"M170 75 H 215\" marker-end=\"url(#arrow)\"/><rect class=\"svg-accent\" x=\"220\" y=\"45\" width=\"160\" height=\"60\" rx=\"12\"/><text class=\"svg-text\" x=\"300\" y=\"72\" text-anchor=\"middle\">rows()<\/text><text class=\"svg-sub\" x=\"300\" y=\"90\" text-anchor=\"middle\">search + filters<\/text><path class=\"svg-line\" d=\"M380 75 H 425\" marker-end=\"url(#arrow)\"/><rect class=\"svg-box\" x=\"430\" y=\"45\" width=\"160\" height=\"60\" rx=\"12\"/><text class=\"svg-text\" x=\"510\" y=\"72\" text-anchor=\"middle\">draw()<\/text><text class=\"svg-sub\" x=\"510\" y=\"90\" text-anchor=\"middle\">HTML in #list<\/text><\/svg><figcaption>Every search, chip click or filter change calls draw(), which asks rows() what to show.<\/figcaption><\/figure><p>The page has three bands: a dark header (search, license filter, category chips), the list in <code>&lt;main&gt;<\/code>, and a footer with license notes.<\/p>"}, {"id": "journeys", "title": "Follow a click", "lead": "What happens when someone searches and saves a tool.", "type": "journeys"}, {"id": "atlas", "title": "File atlas", "lead": "Every file, explained.", "type": "atlas"}, {"id": "data", "title": "Your data", "lead": "What a tool record looks like.", "html": "<p>Each tool is a 6-item array inside a category's <code>items<\/code>:<\/p><div class=\"tbl\"><table><thead><tr><th>Position<\/th><th>Meaning<\/th><\/tr><\/thead><tbody><tr><td>0<\/td><td>Tool name<\/td><\/tr><tr><td>1<\/td><td>Repository URL (<code>G<\/code> is shorthand for https://github.com/)<\/td><\/tr><tr><td>2<\/td><td>What it does<\/td><\/tr><tr><td>3<\/td><td>Why it fits you<\/td><\/tr><tr><td>4<\/td><td>How to earn with it<\/td><\/tr><tr><td>5<\/td><td>License code: P, C, S or R<\/td><\/tr><\/tbody><\/table><\/div><p>Saved favourites are stored in the visitor's browser under <code>ot-saved<\/code>, as a list of tool names. Renaming a tool forgets anyone's save of it.<\/p>"}, {"id": "security", "title": "Security", "lead": "Small surface, two habits.", "html": "<ul><li>All tool text passes through <code>esc()<\/code> before it becomes HTML, so a stray quote or angle bracket can't break the page.<\/li><li>External links open with <code>rel=\"noopener\"<\/code>.<\/li><li>No secrets, keys or server code exist in this repo.<\/li><\/ul>"}, {"id": "run", "title": "Run & ship it", "lead": "Open it, then publish with GitHub Pages.", "html": "<pre><code>git clone https://github.com/Gbanja/open-toolbox\ncd open-toolbox\n# open index.html in a browser<\/code><\/pre><p>To publish: repo Settings, Pages, deploy from branch <code>main<\/code>, folder root. Details in <code>docs/DEPLOYMENT.md<\/code>.<\/p>"}, {"id": "recipes", "title": "How do I…", "lead": "Common changes.", "html": "<h3>Add a tool<\/h3><ol><li>Find <code>const CATS=[<\/code> in <code>index.html<\/code>.<\/li><li>Add a 6-item row to the right category.<\/li><li>Reload and search for it.<\/li><\/ol><h3>Add a category<\/h3><ol><li>Add <code>{id, name, blurb, items}<\/code> to <code>CATS<\/code>. The chip appears automatically.<\/li><\/ol><h3>Change colours<\/h3><ol><li>Edit the <code>--band<\/code>, <code>--acc<\/code> and <code>light-dark()<\/code> tokens in the first <code>&lt;style&gt;<\/code>.<\/li><\/ol>"}, {"id": "glossary", "title": "Glossary", "type": "glossary"}, {"id": "quiz", "title": "Check yourself", "type": "quiz"}, {"id": "history", "title": "How it grew", "type": "history"}], "files": [{"path": "index.html", "group": "core", "lines": 517, "kind": "HTML", "title": "The whole app", "plain": "Holds the styles, the header, list and footer markup, the <code>CATS<\/code> data and the script that filters and renders. Counts in the header are computed from the data, so they never drift.", "analogy": "A printed catalogue with a built-in index that rearranges itself as you search.", "functions": [["CATS", "All categories and tools."], ["esc", "Escapes text before it goes into HTML."], ["persist", "Saves favourites to localStorage and updates the counter."], ["rows", "Returns tools matching category, license, saved and search text."], ["draw", "Renders matching tools grouped by category into #list."]], "snippet": {"code": "function draw(){\n const r=rows();\n $(\"count\").textContent=`Showing ${r.length} of ${all.length} tools`;\n if(!r.length){$(\"list\").innerHTML=`<p class=\"empty\">No tools match. Clear the search or pick All.<\/p>`;return}\n $(\"list\").innerHTML=CATS.filter(c=>r.some(t=>t.c===c)).map(c=>`<section class=\"cat\" id=\"${c.id}\"><div class=\"cathead\"><h2>${esc(c.name)}<\/h2><p>${esc(c.blurb)}<\/p><\/div>${r.filter(t=>t.c===c).map(t=>`<div class=\"row\"><button aria-expanded=\"false\"><h3>${esc(t.n)}<\/h3><span class=\"what\">${esc(t.w)}<\/span><span class=\"tag ${t.l}\">${LIC[t.l]}<\/span><\/button><div class=\"detail\"><div><h4>Why it fits you<\/h4><p>${esc(t.r)}<\/p><\/div><div><h4>How to earn with it<\/h4><p>${esc(t.m)}<\/p><\/div><div class=\"acts\"><a href=\"${esc(t.u)}\" target=\"_blank\" rel=\"noopener\">Open repository<\/a><button data-s=\"${esc(t.n)}\" aria-pressed=\"${saved.has(t.n)}\">${saved.has(t.n)?\"Saved\":\"Save\"}<\/button><\/div><\/div><\/div>`).join(\"\")}<\/section>`).join(\"\");\n}", "startLine": 497, "notes": {"2": "Always ask rows() what is visible.", "5": "Only categories with matches are drawn."}}, "links": ["docs/ARCHITECTURE.md", "docs/ADDING_TOOLS.md"], "change": ["New field per tool: add it at position 6, map it in <code>all<\/code>, show it in <code>draw()<\/code>."]}, {"path": "README.md", "group": "docs", "lines": 21, "kind": "Markdown", "title": "Front door", "plain": "What the project is, its features and how to run it."}, {"path": "docs/ARCHITECTURE.md", "group": "docs", "lines": 8, "kind": "Markdown", "title": "How it is built", "plain": "Short summary of data, rendering, state and styling.", "links": ["index.html"]}, {"path": "docs/ADDING_TOOLS.md", "group": "docs", "lines": 8, "kind": "Markdown", "title": "Adding tools", "plain": "Step-by-step for new tools and categories.", "links": ["index.html"]}, {"path": "docs/DEPLOYMENT.md", "group": "docs", "lines": 9, "kind": "Markdown", "title": "Going live", "plain": "GitHub Pages and Vercel steps."}, {"path": "docs/CHANGELOG.md", "group": "docs", "lines": 4, "kind": "Markdown", "title": "Changelog", "plain": "Release notes."}, {"path": "docs/CONTRIBUTING.md", "group": "docs", "lines": 3, "kind": "Markdown", "title": "Contributing", "plain": "What a tool suggestion needs."}, {"path": "LICENSE", "group": "tools", "lines": 21, "kind": "Text", "title": "MIT license", "plain": "Lets anyone reuse this page's code. It does not change the licenses of the tools listed."}], "journeys": [{"title": "Searching and saving a tool", "intro": "From typing in the search box to a saved favourite.", "steps": [{"file": "index.html", "fn": "rows()", "text": "Typing fires <code>input<\/code>, which calls <code>draw()<\/code>; <code>draw()<\/code> calls <code>rows()<\/code> to filter.", "code": "function rows(){\n const q=$(\"q\").value.trim().toLowerCase(),l=$(\"lic\").value;\n return all.filter(t=>(cat===\"all\"||t.c.id===cat)&&(!l||t.l===l)&&(!onlySaved||saved.has(t.n))&&(!q||[t.n,t.w,t.r,t.m,t.c.name].join(\" \").toLowerCase().includes(q)));\n}", "startLine": 493}, {"file": "index.html", "fn": "draw()", "text": "Matching tools are rendered as rows grouped by category."}, {"file": "index.html", "fn": "click handler", "text": "One click listener on <code>#list<\/code> handles both Save buttons and opening rows.", "code": "$(\"list\").addEventListener(\"click\",e=>{\n const s=e.target.closest(\"[data-s]\");\n if(s){const n=s.dataset.s;saved.has(n)?saved.delete(n):saved.add(n);persist();s.setAttribute(\"aria-pressed\",saved.has(n));s.textContent=saved.has(n)?\"Saved\":\"Save\";if(onlySaved)draw();return}\n const b=e.target.closest(\".row>button\");\n if(b){const row=b.parentElement,o=row.classList.toggle(\"open\");b.setAttribute(\"aria-expanded\",o)}\n});", "startLine": 503, "notes": {"3": "Toggle the saved state, store it, update the button."}}, {"file": "index.html", "fn": "persist", "text": "The saved set is written to localStorage, safely wrapped in try/catch.", "code": "try{saved=new Set(JSON.parse(localStorage.getItem(\"ot-saved\")||\"[]\"))}catch(e){}\nconst persist=()=>{try{localStorage.setItem(\"ot-saved\",JSON.stringify([...saved]))}catch(e){};$(\"nSaved\").textContent=saved.size};", "startLine": 486}]}], "glossary": [["localStorage", "Small storage in one browser; it does not sync across devices."], ["Escaping", "Replacing characters like &lt; with safe codes so text can't become markup."], ["GitHub Pages", "Free static hosting straight from a repo."], ["Permissive license", "MIT, Apache or BSD: few conditions on reuse."], ["Copyleft", "GPL-style licenses that require sharing changes when you distribute."], ["Source-available", "Code is public but the license limits some commercial uses."], ["Event delegation", "One listener on a parent handles clicks for many children."]], "quiz": [{"q": "Where do you add a new tool?", "options": ["README.md", "The CATS array in index.html", "docs/CHANGELOG.md", "A database"], "answer": 1, "why": "All data lives in <code>CATS<\/code>."}, {"q": "Why does the header tool count never go stale?", "options": ["It's typed by hand", "It's computed from the data on load", "GitHub updates it", "It's in the README"], "answer": 1, "why": "<code>$(\"nTools\").textContent=all.length<\/code>."}, {"q": "What happens to saves if you rename a tool?", "options": ["They move to the new name", "They're forgotten for that tool", "The page crashes", "Nothing"], "answer": 1, "why": "Saves are stored by name in <code>ot-saved<\/code>."}, {"q": "What stops tool text from breaking the HTML?", "options": ["esc()", "persist()", "rows()", "CSS"], "answer": 0, "why": "<code>draw()<\/code> passes every field through <code>esc()<\/code>."}], "history": [{"when": "2026-12-19", "title": "First release", "text": "326 tools in 36 categories, search, filters, favourites, light and dark themes, plus docs."}]}</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('codebook-data').textContent);
+  const meta = D.meta || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const KEY = 'codebook.' + String(meta.project || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.';
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch { /* storage blocked: the book still works */ } },
+  };
+  document.title = `${meta.project || 'Project'} Codebook`;
+
+  // ---------- Theme ----------
+  const applyTheme = (t) => document.documentElement.setAttribute('data-theme', t);
+  applyTheme(store.get('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  $('#theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(t); store.set('theme', t); };
+  if (meta.accent) document.documentElement.style.setProperty('--accent', meta.accent);
+
+  // ---------- Tiny syntax highlighter (comments, strings, keywords, numbers) ----------
+  const KW = /\b(const|let|var|function|return|if|else|for|while|of|in|async|await|import|export|from|class|new|try|catch|finally|throw|def|self|None|True|False|null|true|false|undefined|select|insert|update|delete|create|table|where|and|or|not|public|private|static|void|int|string|fn|pub|use|struct|impl|match|package|func|type|interface|extends|default|break|continue|switch|case|yield|with|as|lambda|elif|is)\b/g;
+  function highlight(line) {
+    const out = [];
+    const re = /(\/\/.*$|#(?![{\w-]*[:;]).*$|--\s.*$|\/\*.*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\b\d+(?:\.\d+)?\b)/g;
+    let last = 0, m;
+    while ((m = re.exec(line))) {
+      out.push(esc(line.slice(last, m.index)).replace(KW, '<span class="k">$1</span>'));
+      out.push(`<span class="${m[1] ? 'c' : m[2] ? 's' : 'n'}">${esc(m[0])}</span>`);
+      last = m.index + m[0].length;
+    }
+    out.push(esc(line.slice(last)).replace(KW, '<span class="k">$1</span>'));
+    return out.join('');
+  }
+  function snippetHTML(sn, id) {
+    if (!sn || !sn.code) return '';
+    const lines = String(sn.code).replace(/\n$/, '').split('\n');
+    const notes = sn.notes || {};
+    const start = sn.startLine || 1;
+    const gutter = lines.map((_, i) => `${start + i}${notes[i + 1] ? ` <button data-note="${id}-${i + 1}" aria-label="Note ${Object.keys(notes).indexOf(String(i + 1)) + 1}, on line ${start + i}">${Object.keys(notes).indexOf(String(i + 1)) + 1}</button>` : ''}`).join('\n');
+    const noteList = Object.entries(notes).map(([n, t], k) => `<div class="note" id="note-${id}-${n}"><b>${k + 1}.</b> ${t}</div>`).join('');
+    return `<pre aria-label="Code excerpt"><button class="copy" data-copy>Copy</button><div class="snip"><span class="ln">${gutter}</span><code style="background:none;padding:0">${lines.map(highlight).join('\n')}</code></div></pre>${noteList}`;
+  }
+
+  // ---------- Content helpers ----------
+  const files = D.files || [];
+  const byPath = new Map(files.map((f) => [f.path, f]));
+  const seen = new Set(store.get('seen', []));
+  const read = new Set(store.get('read', []));
+  const fileLink = (p) => byPath.has(p) ? `<button class="chip" data-file="${esc(p)}">${esc(p)}</button>` : `<span class="chip">${esc(p)}</span>`;
+
+  // ---------- Chapters ----------
+  const chapters = D.chapters || [];
+  const special = {
+    atlas: () => {
+      const groups = D.groups || {};
+      const used = [...new Set(files.map((f) => f.group))];
+      return `<div class="filters" role="group" aria-label="Filter files"><button class="chip on" data-group="">All (${files.length})</button>${used.map((g) => `<button class="chip" data-group="${esc(g)}">${esc(groups[g] || g)} (${files.filter((f) => f.group === g).length})</button>`).join('')}</div>
+        <div class="atlas" id="atlas">${files.map((f) => `<button class="card fcard ${seen.has(f.path) ? 'seen' : ''}" data-file="${esc(f.path)}" data-g="${esc(f.group)}"><span class="path">${esc(f.path)}</span><span class="ttl">${esc(f.title)}</span><span class="small muted">${f.plain ? String(f.plain).replace(/<[^>]+>/g, '').slice(0, 110) + '…' : ''}</span><span class="meta"><span>${esc(f.kind || '')}</span><span>${f.lines ? f.lines + ' lines' : ''}</span></span></button>`).join('')}</div>`;
+    },
+    journeys: () => (D.journeys || []).map((j, ji) => `<div class="sheet journey" data-journey="${ji}"><h3 style="margin:0">${esc(j.title)}</h3>${j.intro ? `<p class="muted">${j.intro}</p>` : ''}<div class="steps-bar">${j.steps.map((_, i) => `<button data-step="${i}" aria-label="Step ${i + 1}">${i + 1}</button>`).join('')}</div><div class="step-body" aria-live="polite"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-prev>← Back</button><button class="btn primary" data-next>Next →</button></div></div>`).join(''),
+    glossary: () => `<div class="gloss">${(D.glossary || []).slice().sort((a, b) => a[0].localeCompare(b[0])).map(([t, d]) => `<div id="term-${esc(t.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}"><b>${esc(t)}</b><span class="muted">${d}</span></div>`).join('')}</div>`,
+    quiz: () => `<div class="quiz">${(D.quiz || []).map((q, qi) => `<div class="sheet q" data-q="${qi}"><b>${qi + 1}. ${q.q}</b><div class="opts">${q.options.map((o, oi) => `<button data-opt="${oi}">${o}</button>`).join('')}</div><div class="why small" hidden></div></div>`).join('')}<p id="score" class="muted"></p></div>`,
+    history: () => `<ol class="history">${(D.history || []).map((h) => `<li><time>${esc(h.when || '')}</time><div><b>${h.title}</b><p>${h.text}</p></div></li>`).join('')}</ol>`,
+  };
+  const chapterHTML = (c, i) => `<section class="chapter" id="${esc(c.id)}" data-title="${esc(c.title)}"><header><div class="eyebrow">${esc(c.eyebrow || `Chapter ${i + 1}`)}</div><h2>${esc(c.title)}</h2>${c.lead ? `<p>${c.lead}</p>` : ''}</header>${c.html ? `<div class="prose">${c.html}</div>` : ''}${c.type && special[c.type] ? special[c.type]() : ''}</section>`;
+
+  $('#book').innerHTML = `<header class="hero"><div class="eyebrow">${esc(meta.project || '')} Codebook${meta.owner ? ` · for ${esc(meta.owner)}` : ''}</div><h1>${esc(meta.headline || `How ${meta.project || 'this project'} works`)}</h1><p>${meta.tagline || ''}</p>
+    <div class="facts"><div><b>${files.length}</b><span>files explained</span></div><div><b>${chapters.length}</b><span>chapters</span></div><div><b>${(D.glossary || []).length}</b><span>terms</span></div><div><b id="pct">0%</b><span>explored</span></div></div></header>
+    ${chapters.map(chapterHTML).join('')}
+    <footer>${esc(meta.project || '')} Codebook · written for the codebase as of ${esc(meta.version || 'the latest version')}${meta.generated ? ` (${esc(meta.generated)})` : ''}. Regenerate it with the developer-codebook skill.</footer>`;
+
+  // ---------- Table of contents and progress ----------
+  $('#toc').innerHTML = `<div class="brand">${esc(meta.project || '')} Codebook</div>${chapters.map((c, i) => `<a href="#${esc(c.id)}" data-ch="${esc(c.id)}" class="${read.has(c.id) ? 'read' : ''}"><span class="num">${i + 1}</span>${esc(c.title)}</a>`).join('')}
+    <div class="tools"><div class="progress" aria-hidden="true"><i id="bar"></i></div><span class="small faint" id="progtxt"></span><button class="btn" id="reset">Reset progress</button></div>`;
+  function progress() {
+    const total = files.length + chapters.length;
+    const done = [...seen].filter((p) => byPath.has(p)).length + [...read].filter((id) => chapters.some((c) => c.id === id)).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    $('#bar').style.width = pct + '%'; $('#pct').textContent = pct + '%';
+    $('#progtxt').textContent = `${[...seen].filter((p) => byPath.has(p)).length}/${files.length} files · ${read.size}/${chapters.length} chapters`;
+  }
+  progress();
+  $('#reset').onclick = () => { seen.clear(); read.clear(); store.set('seen', []); store.set('read', []); $$('.fcard').forEach((c) => c.classList.remove('seen')); $$('.toc a').forEach((a) => a.classList.remove('read')); progress(); };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const id = e.target.id;
+      $$('.toc a').forEach((a) => a.classList.toggle('on', a.dataset.ch === id));
+      if (!read.has(id)) { read.add(id); store.set('read', [...read]); $(`.toc a[data-ch="${CSS.escape(id)}"]`)?.classList.add('read'); progress(); }
+    }
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  $$('section.chapter').forEach((s) => io.observe(s));
+  $('#menu').onclick = () => { const o = $('#toc').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); };
+  $('#toc').addEventListener('click', (e) => { if (e.target.closest('a')) $('#toc').classList.remove('open'); });
+
+  // ---------- File cards ----------
+  function openFile(p) {
+    const f = byPath.get(p); if (!f) return;
+    const id = 'f' + files.indexOf(f);
+    const dlg = $('#filedlg');
+    dlg.innerHTML = `<div class="fd-head"><div style="flex:1;min-width:0"><div class="small faint" style="font-family:var(--mono);overflow-wrap:anywhere">${esc(f.path)}${f.lines ? ` · ${f.lines} lines` : ''}${f.kind ? ` · ${esc(f.kind)}` : ''}</div><h3 id="fd-title" style="margin:4px 0 0">${esc(f.title)}</h3></div><button class="btn" data-close aria-label="Close">✕</button></div>
+      <div class="fd-body"><p>${f.plain || ''}</p>${f.analogy ? `<div class="callout"><b>Think of it as:</b> ${f.analogy}</div>` : ''}
+      ${(f.functions || []).length ? `<h4>Key parts</h4><div class="fns">${f.functions.map(([n, d]) => `<div><code>${esc(n)}</code><span>${d}</span></div>`).join('')}</div>` : ''}
+      ${f.snippet ? `<h4>In the code</h4>${snippetHTML(f.snippet, id)}` : ''}
+      ${(f.change || []).length ? `<h4>Changing it</h4><ul>${f.change.map((c) => `<li>${c}</li>`).join('')}</ul>` : ''}
+      ${(f.links || []).length ? `<h4>Works with</h4><div class="links">${f.links.map(fileLink).join('')}</div>` : ''}</div>`;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    history.replaceState(null, '', '#file=' + encodeURIComponent(p));
+    if (!seen.has(p)) { seen.add(p); store.set('seen', [...seen]); $(`.fcard[data-file="${CSS.escape(p)}"]`)?.classList.add('seen'); progress(); }
+  }
+  $('#filedlg').addEventListener('close', () => { if (location.hash.startsWith('#file=')) history.replaceState(null, '', location.pathname); });
+
+  // ---------- Journeys (step-through) ----------
+  function showStep(box, i) {
+    const j = D.journeys[box.dataset.journey];
+    i = Math.max(0, Math.min(j.steps.length - 1, i));
+    box.dataset.at = i;
+    const s = j.steps[i];
+    $$('.steps-bar button', box).forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+    $('.step-body', box).innerHTML = `<div class="small faint">Step ${i + 1} of ${j.steps.length}${s.file ? ` · ${fileLink(s.file)}` : ''}${s.fn ? ` · <code>${esc(s.fn)}</code>` : ''}</div><p>${s.text}</p>${s.code ? snippetHTML({ code: s.code, notes: s.notes, startLine: s.startLine }, `j${box.dataset.journey}s${i}`) : ''}`;
+    $('[data-prev]', box).disabled = i === 0; $('[data-next]', box).disabled = i === j.steps.length - 1;
+  }
+  $$('.journey').forEach((b) => showStep(b, 0));
+
+  // ---------- Quiz ----------
+  const answered = {};
+  function answer(qBox, oi) {
+    const qi = +qBox.dataset.q; if (qi in answered) return;
+    const q = D.quiz[qi]; answered[qi] = oi === q.answer;
+    $$('.opts button', qBox).forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('right'); else if (k === oi) b.classList.add('wrong'); });
+    const why = $('.why', qBox); why.hidden = false; why.innerHTML = `<b>${answered[qi] ? 'Right.' : 'Not quite.'}</b> ${q.why || ''}`;
+    const n = Object.keys(answered).length, ok = Object.values(answered).filter(Boolean).length;
+    $('#score').textContent = `${ok} of ${n} right${n === D.quiz.length ? ' · finished!' : ''}`;
+  }
+
+  // ---------- Clicks (one listener) ----------
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const f = t.closest('[data-file]'); if (f) { openFile(f.dataset.file); return; }
+    if (t.closest('[data-close]')) { $('#filedlg').close(); return; }
+    const g = t.closest('[data-group]');
+    if (g) { $$('[data-group]').forEach((c) => c.classList.toggle('on', c === g)); $$('.fcard').forEach((c) => (c.hidden = !!g.dataset.group && c.dataset.g !== g.dataset.group)); return; }
+    const box = t.closest('.journey');
+    if (box) { const at = +box.dataset.at || 0; if (t.closest('[data-next]')) showStep(box, at + 1); else if (t.closest('[data-prev]')) showStep(box, at - 1); else if (t.closest('[data-step]')) showStep(box, +t.closest('[data-step]').dataset.step); }
+    const opt = t.closest('[data-opt]'); if (opt) answer(opt.closest('.q'), +opt.dataset.opt);
+    const note = t.closest('[data-note]'); if (note) document.getElementById('note-' + note.dataset.note)?.scrollIntoView({ block: 'nearest' });
+    const cp = t.closest('[data-copy]');
+    if (cp) { const code = cp.parentElement.querySelector('code')?.innerText || cp.parentElement.innerText.replace(/^Copy/, ''); navigator.clipboard?.writeText(code).then(() => { cp.textContent = 'Copied'; setTimeout(() => (cp.textContent = 'Copy'), 1500); }).catch(() => {}); }
+  });
+  $$('.journey').forEach((box) => box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') showStep(box, (+box.dataset.at || 0) + 1); if (e.key === 'ArrowLeft') showStep(box, (+box.dataset.at || 0) - 1); }));
+  // Copy buttons on code written inside chapter prose.
+  $$('.prose pre').forEach((p) => { if (!p.querySelector('[data-copy]')) p.insertAdjacentHTML('afterbegin', '<button class="copy" data-copy>Copy</button>'); });
+
+  // ---------- Search ----------
+  const index = [
+    ...files.map((f) => ({ label: f.title, sub: f.path, text: [f.path, f.title, f.plain, ...(f.functions || []).flat()].join(' '), go: () => openFile(f.path) })),
+    ...files.flatMap((f) => (f.functions || []).map(([n]) => ({ label: n, sub: `in ${f.path}`, text: n, go: () => openFile(f.path) }))),
+    ...(D.glossary || []).map(([t, d]) => ({ label: t, sub: 'Glossary', text: t + ' ' + d, go: () => document.getElementById('term-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-'))?.scrollIntoView() })),
+    ...chapters.map((c) => ({ label: c.title, sub: 'Chapter', text: c.title + ' ' + (c.lead || '') + ' ' + String(c.html || '').replace(/<[^>]+>/g, ' '), go: () => document.getElementById(c.id)?.scrollIntoView() })),
+  ];
+  const q = $('#q'), res = $('#results');
+  q.addEventListener('input', () => {
+    const term = q.value.trim().toLowerCase();
+    if (term.length < 2) { res.classList.remove('open'); return; }
+    const hits = index.filter((x) => x.text.toLowerCase().includes(term)).sort((a, b) => (b.label.toLowerCase().includes(term)) - (a.label.toLowerCase().includes(term))).slice(0, 12);
+    res.innerHTML = hits.length ? hits.map((h, i) => `<a href="#" data-hit="${i}" role="option">${esc(h.label)}<span>${esc(h.sub)}</span></a>`).join('') : '<a href="#" aria-disabled="true">No matches</a>';
+    res._hits = hits; res.classList.add('open');
+  });
+  res.addEventListener('click', (e) => { e.preventDefault(); const a = e.target.closest('[data-hit]'); if (a) { res._hits[+a.dataset.hit].go(); res.classList.remove('open'); q.value = ''; } });
+  document.addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== q && !e.target.closest('input,textarea')) { e.preventDefault(); q.focus(); } if (e.key === 'Escape') res.classList.remove('open'); });
+
+  // ---------- Deep links ----------
+  const fromHash = () => { if (location.hash.startsWith('#file=')) openFile(decodeURIComponent(location.hash.slice(6))); };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

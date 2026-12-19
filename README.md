@@ -15,7 +15,7 @@ A searchable, single-page library of **326 free, open-source tools** across **36
 Open `index.html` in any browser. No build step, no dependencies.
 
 ## Documentation
-See the `docs/` folder.
+See the `docs/` folder. Open `docs/codebook/index.html` for the interactive Developer Codebook.
 
 ## Disclaimer
 Licenses are summarised for convenience. Always read each project's LICENSE before charging for work built on it. Security tools are for systems you own or have written permission to test.
