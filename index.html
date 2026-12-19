@@ -4,117 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Toolbox</title>
-<meta name="claude:search" content="A searchable library of free, open-source tools on GitHub, grouped into dozens of categories from design and video to data analysis, office work, psychology research and books. Each category has a small AI tools section. Each entry explains what the tool does, why it matters to a developer and IT technician, and how it can earn money. Filter by category or license, search, and save favourites. Similar to awesome-lists or an open-source alternatives directory.">
+<meta name="claude:search" content="An immersive, dark 3D library of free open-source tools from GitHub, grouped into dozens of categories from design and video to data analysis, office work, security, psychology research and books, each with its own AI tools section. A live 3D constellation shows every category; visitors tilt through category cards, search, filter by license or AI, and save favourites. Similar to an awesome-list or open-source alternatives directory with an award-site style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--band:#0b1f4b;--bg:light-dark(#f5f7fb,#070f26);--panel:light-dark(#fff,#0f1d3f);--ink:light-dark(#0b1f4b,#e8edf8);--soft:light-dark(#4a5878,#a9b5d0);--line:light-dark(#dde3ef,#1f2f57);--acc:#e0115f;--acc2:light-dark(#b30d4b,#ff4f8f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#05070f;--bg2:#0a0f22;--ink:#eef2ff;--soft:#9aa6c8;--line:rgba(160,180,255,.14);--glass:rgba(18,26,56,.55);--acc:#ff2e7e;--cy:#3de0ff;--vi:#7b5cff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
-a{color:var(--acc2)}button,input,select{font:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;margin:0;font-weight:700}
+a{color:var(--cy)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.glass{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--band);color:#fff;padding:44px 0 0}
-header h1{font-size:clamp(34px,6vw,56px);font-weight:900;max-width:16ch}
-.lead{color:#c9d3ec;max-width:62ch;margin:14px 0 0;font-size:17px}
-.stats{display:flex;flex-wrap:wrap;gap:28px;margin:26px 0 0}
-.stats b{display:block;font:900 34px/1 "Red Hat Display",sans-serif;color:#fff}
-.stats span{color:#9fb0d6;font-size:14px}
-.searchbar{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding-bottom:22px}
-.searchbar input{flex:1 1 280px;height:52px;border-radius:10px;border:0;padding:0 18px;font-size:17px;background:#fff;color:#0b1f4b}
-.searchbar select,.searchbar button{height:52px;border-radius:10px;border:1px solid #2c4580;background:#13306b;color:#fff;padding:0 14px;cursor:pointer}
-.searchbar button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 18px;scrollbar-width:thin}
-.chips button{flex:none;height:40px;border-radius:999px;border:1px solid #2c4580;background:transparent;color:#dbe3f5;padding:0 14px;cursor:pointer;white-space:nowrap}
-.chips button[aria-pressed=true]{background:#fff;color:#0b1f4b;border-color:#fff;font-weight:600}
+nav.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;width:min(760px,calc(100% - 24px))}
+nav.top b{font:700 15px Unbounded,sans-serif;margin-right:auto;white-space:nowrap}
+nav.top b i{font-style:normal;color:var(--acc)}
+nav.top a{text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;white-space:nowrap}
+nav.top a:hover{background:rgba(255,255,255,.08)}
+nav.top a.cta{background:var(--ink);color:#05070f}
+@media(max-width:560px){nav.top a.hide{display:none}}
 </style>
-<header>
+<nav class="top glass" aria-label="Main">
+ <b>Open<i>.</i>Toolbox</b>
+ <a href="#deck" class="hide">Categories</a>
+ <a href="#explore">Explore</a>
+ <a href="https://github.com/Gbanja/open-toolbox" class="cta" target="_blank" rel="noopener">GitHub</a>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:radial-gradient(1200px 700px at 75% 40%,#1a1250 0%,transparent 60%),radial-gradient(900px 600px at 10% 90%,#062a3a 0%,transparent 60%),var(--bg)}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:70px;pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+.kick{color:var(--cy);font-weight:600;font-size:14px;margin:0 0 18px;display:flex;gap:10px;align-items:center}
+.kick::before{content:"";width:28px;height:1px;background:var(--cy)}
+.hero h1{font-size:clamp(40px,7.4vw,96px);font-weight:800;max-width:11ch;letter-spacing:-.02em;text-shadow:0 4px 40px rgba(5,7,15,.8)}
+.line{display:block;overflow:hidden;padding-bottom:.06em}.line>span{display:block}
+.hero h1 .grad{background:linear-gradient(90deg,var(--acc),var(--vi) 55%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:46ch;color:#c5cdea;font-size:18px;margin:22px 0 0;text-shadow:0 2px 20px #05070f}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.pri{background:linear-gradient(90deg,var(--acc),var(--vi));color:#fff;box-shadow:0 10px 40px -10px var(--acc)}
+.btn.sec{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.stat{padding:14px 20px;border-radius:18px;min-width:120px}
+.stat b{display:block;font:800 30px/1 Unbounded,sans-serif}
+.stat span{color:var(--soft);font-size:13px}
+.hint{position:absolute;z-index:2;right:24px;bottom:22px;color:var(--soft);font-size:13px;max-width:30ch;text-align:right}
+@media(max-width:760px){.hint{display:none}.hero p.lead{font-size:16px}.hero .wrap::before{content:"";position:absolute;inset:60px -20px 0;z-index:-1;background:radial-gradient(120% 70% at 20% 40%,rgba(5,7,15,.82),rgba(5,7,15,.35) 70%,transparent);pointer-events:none}}
+</style>
+<header class="hero" id="top">
+ <canvas id="scene" aria-hidden="true"></canvas>
  <div class="wrap">
-  <h1>Free tools that can pay your bills</h1>
-  <p class="lead">Open-source software from GitHub for design, code, data, office work, research and more. Every entry says what it does, why it fits your path, and how it can earn money.</p>
-  <div class="stats"><div><b id="nTools"></b><span>tools</span></div><div><b id="nAI"></b><span>AI tools</span></div><div><b id="nCats"></b><span>categories</span></div><div><b id="nSaved">0</b><span>saved by you</span></div></div>
-  <div class="searchbar">
-   <input id="q" type="search" placeholder="Search tools, uses or ways to earn, e.g. invoices, subtitles, Excel" aria-label="Search tools">
-   <select id="lic" aria-label="Filter by license">
-    <option value="">Any license</option>
-    <option value="P">Permissive (MIT, Apache, BSD)</option>
-    <option value="C">Copyleft (GPL, AGPL, MPL)</option>
-    <option value="S">Source-available, read terms</option>
-    <option value="R">Learning resource</option>
-   </select>
-   <button id="aiBtn" aria-pressed="false">AI tools only</button>
-   <button id="savedBtn" aria-pressed="false">Saved only</button>
+  <p class="kick ui">The free open-source atlas</p>
+  <h1><span class="line"><span>Free tools</span></span><span class="line"><span>that can pay</span></span><span class="line"><span class="grad">your bills</span></span></h1>
+  <p class="lead ui">Hundreds of open-source tools from GitHub for design, code, data, office work, security, research and more. Each one shows what it does, why it fits your path, and how it earns.</p>
+  <div class="btns ui"><a class="btn pri" href="#explore">Explore the toolbox</a><a class="btn sec glass" href="#deck">Browse categories</a></div>
+  <div class="stats">
+   <div class="stat glass ui"><b data-n="tools">0</b><span>tools</span></div>
+   <div class="stat glass ui"><b data-n="ai">0</b><span>AI tools</span></div>
+   <div class="stat glass ui"><b data-n="cats">0</b><span>categories</span></div>
   </div>
-  <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
  </div>
+ <p class="hint">Each glowing node is a category. Move your pointer to orbit the constellation.</p>
 </header>
 
 <style>
-main{padding:28px 0 60px}
+.band{padding:90px 0}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 30px;margin-bottom:34px}
+.sechead h2{font-size:clamp(28px,4.4vw,48px);max-width:16ch}
+.sechead p{color:var(--soft);max-width:44ch;margin:0}
+#deck{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px;perspective:1100px}
+.card{position:relative;text-align:left;border-radius:22px;padding:22px 20px 20px;cursor:pointer;transform-style:preserve-3d;transition:transform .25s ease,border-color .25s;min-height:170px;display:flex;flex-direction:column;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,46,126,.28),transparent 60%);opacity:0;transition:opacity .25s}
+.card:hover{border-color:rgba(255,46,126,.5)}.card:hover::before{opacity:1}
+.card .orb{width:38px;height:38px;border-radius:50%;margin-bottom:auto;background:radial-gradient(circle at 30% 30%,#fff,var(--c) 40%,transparent 72%);box-shadow:0 0 24px var(--c);transform:translateZ(40px)}
+.card h3{font-size:17px;margin:22px 0 6px;transform:translateZ(30px)}
+.card small{color:var(--soft);font-size:13px;transform:translateZ(20px)}
+.card small em{font-style:normal;color:var(--acc);font-weight:700}
+</style>
+<section class="band" id="deck">
+ <div class="wrap">
+  <div class="sechead"><h2>Pick a world to explore</h2><p>Tilt a card, then click it to open that category below.</p></div>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<style>
+#explore{background:var(--bg2);padding-top:40px}
+.bar{position:sticky;top:76px;z-index:20;border-radius:22px;padding:14px;margin-bottom:26px}
+.bar .row1{display:flex;flex-wrap:wrap;gap:10px}
+.bar input{flex:1 1 260px;height:50px;border-radius:14px;border:1px solid var(--line);padding:0 16px;font-size:16px;background:rgba(5,7,15,.6)}
+.bar select,.bar .tg{height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(5,7,15,.6);padding:0 14px;cursor:pointer}
+.bar .tg[aria-pressed=true]{background:linear-gradient(90deg,var(--acc),var(--vi));border-color:transparent;color:#fff;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:12px;scrollbar-width:thin}
+.chips button{flex:none;height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);padding:0 14px;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:#05070f;font-weight:700;border-color:var(--ink)}
+@media(max-width:700px){.bar{position:static}}
 .count{color:var(--soft);margin:0 0 18px;font-size:15px}
-section.cat{margin:0 0 40px}
-.cathead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:4px}
-.cathead h2{font-size:clamp(24px,3.4vw,32px)}
-.cathead p{margin:0;color:var(--soft);flex:1 1 320px}
-.row{border-bottom:1px solid var(--line)}
-.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;width:100%;padding:14px 4px;cursor:pointer}
-.row>button:focus-visible{outline:3px solid var(--acc)}
-.row h3{font-size:18px;font-weight:700}
+section.cat{margin:0 0 36px;border-radius:24px;padding:22px 20px 10px}
+.cathead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cathead h2{font-size:clamp(20px,2.8vw,28px)}
+.cathead p{margin:0;color:var(--soft);flex:1 1 300px}
+.row{border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;width:100%;padding:14px 6px;cursor:pointer;border-radius:12px;transition:background .2s}
+.row>button:hover{background:rgba(255,255,255,.04)}
+.row>button:focus-visible{outline:2px solid var(--cy)}
+.row h3{font:700 16px Manrope,sans-serif}
 .what{color:var(--soft)}
-.tag{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
-.tag.S{border-color:var(--acc);color:var(--acc2)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.tag.ai{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-.aisub{margin-top:10px;padding:4px 16px 4px;border-inline-start:4px solid var(--acc);background:light-dark(#fdf0f5,#1a1236)}
-.aisub>h3{font-size:19px;padding:12px 4px 4px;color:var(--acc2)}
-.detail{display:none;padding:0 4px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 28px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.tag.S{border-color:#ffb03d;color:#ffcb7a}
+.tag.ai{background:linear-gradient(90deg,var(--acc),var(--vi));border-color:transparent;color:#fff;font-weight:700}
+.detail{display:none;padding:2px 6px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px}
 .row.open .detail{display:grid}
-.row.open>button h3{color:var(--acc2)}
-.detail h4{margin:0 0 2px;font:600 14px "Red Hat Text",sans-serif;color:var(--soft)}
-.detail p{margin:0}
+.row.open>button h3{color:var(--acc)}
+.detail h4{margin:0 0 2px;font-size:13px;color:var(--cy);font-weight:700}
+.detail p{margin:0;color:#d5dbf2}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.acts a,.acts button{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:8px;text-decoration:none;font-weight:600;cursor:pointer}
-.acts a{background:var(--band);color:#fff}
-:root:not([data-theme=light]) .acts a{background:light-dark(var(--band),#2a4a94)}
-.acts button{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.acts a,.acts button{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:700;cursor:pointer}
+.acts a{background:var(--ink);color:#05070f}
+.acts button{background:transparent;border:1px solid var(--line)}
 .acts button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.aisub{margin:12px -6px 8px;padding:6px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,46,126,.12),rgba(123,92,255,.10));border:1px solid rgba(255,46,126,.35);box-shadow:0 0 40px -18px var(--acc)}
+.aisub>h3{font-size:15px;padding:12px 6px 4px;color:#ff8fb8}
 .empty{padding:40px 0;color:var(--soft)}
 @media(max-width:700px){.row>button{grid-template-columns:minmax(0,1fr) auto}.what{grid-column:1/-1;grid-row:2}}
 </style>
-<main class="wrap">
- <p class="count" id="count"></p>
- <div id="list"></div>
-</main>
+<section class="band" id="explore">
+ <div class="wrap">
+  <div class="sechead"><h2>Explore every tool</h2><p>Search names, uses or ways to earn. Open a row for the details.</p></div>
+  <div class="bar glass">
+   <div class="row1">
+    <input id="q" type="search" placeholder="Try: invoices, subtitles, Excel, pentest" aria-label="Search tools">
+    <select id="lic" aria-label="Filter by license"><option value="">Any license</option><option value="P">Permissive</option><option value="C">Copyleft</option><option value="S">Read terms</option><option value="R">Learning resource</option></select>
+    <button class="tg" id="aiBtn" aria-pressed="false">AI tools only</button>
+    <button class="tg" id="savedBtn" aria-pressed="false">Saved (<span id="nSaved">0</span>)</button>
+   </div>
+   <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+  </div>
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+ </div>
+</section>
 
 <style>
-footer{background:var(--band);color:#c9d3ec;padding:36px 0}
-footer h2{color:#fff;font-size:24px;margin-bottom:10px}
-footer ul{margin:0;padding-left:20px;max-width:75ch}
-footer li{margin:4px 0}
-footer a{color:#ff8fb6}
+footer{background:var(--bg);border-top:1px solid var(--line);padding:56px 0;color:var(--soft)}
+footer h2{color:var(--ink);font-size:22px;margin-bottom:14px}
+.lic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.lic div{border-radius:18px;padding:16px}
+.lic b{color:var(--ink);display:block;margin-bottom:4px}
+footer p.note{margin:22px 0 0;font-size:14px}
 </style>
 <footer>
  <div class="wrap">
   <h2>Read before you charge money</h2>
-  <ul>
-   <li><b>Permissive</b> (MIT, Apache, BSD): use, change and sell work made with it.</li>
-   <li><b>Copyleft</b> (GPL, AGPL, MPL): free for paid client work; if you distribute a changed version, or run a changed AGPL app as a public service, share your changes.</li>
-   <li><b>Source-available</b>: free to self-host, but limits on reselling the tool itself or a paid license above a company size. Open the LICENSE file first.</li>
-   <li>Check each repo's last commit date. Projects move, rename and stop. Security tools are for systems you own or have written permission to test.</li>
-  </ul>
-  <p style="margin:18px 0 0">Compiled December 2026. Licenses summarised from memory; always confirm in the repo.</p>
+  <div class="lic">
+   <div class="glass"><b>Permissive</b>MIT, Apache, BSD: use, change and sell work made with it.</div>
+   <div class="glass"><b>Copyleft</b>GPL, AGPL, MPL: free for client work; share your changes if you distribute a changed version.</div>
+   <div class="glass"><b>Read terms</b>Source-available or restricted model licenses: limits on reselling or commercial use.</div>
+   <div class="glass"><b>Permission</b>Security tools, AI agents included, only on systems you own or have written permission to test.</div>
+  </div>
+  <p class="note">Compiled December 2026 by Gbanjah Campbell. Licenses summarised from memory; confirm in each repo and check recent commits.</p>
  </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 {
 // [name, url, what it does, how it relates to you, how to earn, license P|C|S|R]
@@ -579,6 +645,7 @@ CATS.forEach(c=>c.ai=AI[c.id]||[]);
 const LIC={P:"Permissive",C:"Copyleft",S:"Read terms",R:"Resource"};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let saved=new Set(),cat="all",onlySaved=false,onlyAI=false;
 try{saved=new Set(JSON.parse(localStorage.getItem("ot-saved")||"[]"))}catch(e){}
 const persist=()=>{try{localStorage.setItem("ot-saved",JSON.stringify([...saved]))}catch(e){};$("nSaved").textContent=saved.size};
@@ -586,36 +653,122 @@ const mk=(c,i,ai)=>({c,n:i[0],u:i[1],w:i[2],r:i[3],m:i[4],l:i[5],ai});
 const AICATS=["ai","aimedia"];
 const all=CATS.flatMap(c=>[...c.items.map(i=>mk(c,i,AICATS.includes(c.id))),...c.ai.map(i=>mk(c,i,true))]);
 const nAI=all.filter(t=>t.ai).length;
-$("nAI").textContent=nAI;
-$("nTools").textContent=all.length;$("nCats").textContent=CATS.length;persist();
+const COUNTS={tools:all.length,ai:nAI,cats:CATS.length};
+persist();
 
+// category colours along a magenta-violet-cyan ramp
+const hue=i=>`hsl(${330-i*(145/CATS.length)} 95% 64%)`;
+CATS.forEach((c,i)=>c.col=hue(i));
+
+// stats
+document.querySelectorAll("[data-n]").forEach(b=>{
+ const v=COUNTS[b.dataset.n];
+ if(reduce||!window.gsap){b.textContent=v;return}
+ const o={v:0};gsap.to(o,{v,duration:1.8,delay:.6,ease:"power2.out",onUpdate:()=>b.textContent=Math.round(o.v)});
+});
+
+// category deck
+$("cards").innerHTML=CATS.map(c=>`<button class="card glass" data-go="${c.id}" style="--c:${c.col}"><span class="orb"></span><h3>${esc(c.name)}</h3><small>${c.items.length} tools${c.ai.length?` · <em>${c.ai.length} AI</em>`:AICATS.includes(c.id)?` · <em>all AI</em>`:""}</small></button>`).join("");
+const cardsEl=$("cards");
+cardsEl.addEventListener("pointermove",e=>{
+ const k=e.target.closest(".card");if(!k||reduce)return;
+ const r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ k.style.transform=`rotateX(${(.5-y)*14}deg) rotateY(${(x-.5)*16}deg) translateZ(6px)`;
+ k.style.setProperty("--mx",x*100+"%");k.style.setProperty("--my",y*100+"%");
+});
+cardsEl.addEventListener("pointerout",e=>{const k=e.target.closest(".card");if(k&&!k.contains(e.relatedTarget))k.style.transform=""});
+cardsEl.addEventListener("click",e=>{const k=e.target.closest(".card");if(!k)return;setCat(k.dataset.go);$("explore").scrollIntoView({behavior:reduce?"auto":"smooth"})});
+
+// chips
 $("chips").innerHTML=[["all","All"],...CATS.map(c=>[c.id,c.name])].map(([id,n])=>`<button data-c="${id}" aria-pressed="${id==="all"}">${esc(n)}</button>`).join("");
+function setCat(id){cat=id;for(const x of $("chips").children)x.setAttribute("aria-pressed",x.dataset.c===id);draw()}
 
 function rows(){
  const q=$("q").value.trim().toLowerCase(),l=$("lic").value;
  return all.filter(t=>(cat==="all"||t.c.id===cat)&&(!l||t.l===l)&&(!onlySaved||saved.has(t.n))&&(!onlyAI||t.ai)&&(!q||[t.n,t.w,t.r,t.m,t.c.name].join(" ").toLowerCase().includes(q)));
 }
 const row=t=>`<div class="row"><button aria-expanded="false"><h3>${esc(t.n)}</h3><span class="what">${esc(t.w)}</span><span class="tags">${t.ai?'<span class="tag ai">AI</span>':''}<span class="tag ${t.l}">${LIC[t.l]}</span></span></button><div class="detail"><div><h4>Why it fits you</h4><p>${esc(t.r)}</p></div><div><h4>How to earn with it</h4><p>${esc(t.m)}</p></div><div class="acts"><a href="${esc(t.u)}" target="_blank" rel="noopener">Open repository</a><button data-s="${esc(t.n)}" aria-pressed="${saved.has(t.n)}">${saved.has(t.n)?"Saved":"Save"}</button></div></div></div>`;
+const isAI=(c,t)=>c.ai.some(i=>i[0]===t.n&&i[1]===t.u);
 function draw(){
  const r=rows();
  $("count").textContent=`Showing ${r.length} of ${all.length} tools`;
  if(!r.length){$("list").innerHTML=`<p class="empty">No tools match. Clear the search or pick All.</p>`;return}
  $("list").innerHTML=CATS.filter(c=>r.some(t=>t.c===c)).map(c=>{
-  const main=r.filter(t=>t.c===c&&!c.ai.some(i=>i[0]===t.n&&i[1]===t.u)),ai=r.filter(t=>t.c===c&&c.ai.some(i=>i[0]===t.n&&i[1]===t.u));
-  return `<section class="cat" id="${c.id}"><div class="cathead"><h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div>${main.map(row).join("")}${ai.length?`<div class="aisub"><h3>AI tools for ${esc(c.name.toLowerCase())}</h3>${ai.map(row).join("")}</div>`:""}</section>`}).join("");
+  const main=r.filter(t=>t.c===c&&!isAI(c,t)),ai=r.filter(t=>t.c===c&&isAI(c,t));
+  return `<section class="cat glass" id="${c.id}" style="box-shadow:inset 3px 0 0 ${c.col}"><div class="cathead"><h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div>${main.map(row).join("")}${ai.length?`<div class="aisub"><h3>AI tools for ${esc(c.name.toLowerCase())}</h3>${ai.map(row).join("")}</div>`:""}</section>`}).join("");
 }
 $("list").addEventListener("click",e=>{
  const s=e.target.closest("[data-s]");
  if(s){const n=s.dataset.s;saved.has(n)?saved.delete(n):saved.add(n);persist();s.setAttribute("aria-pressed",saved.has(n));s.textContent=saved.has(n)?"Saved":"Save";if(onlySaved)draw();return}
  const b=e.target.closest(".row>button");
- if(b){const row=b.parentElement,o=row.classList.toggle("open");b.setAttribute("aria-expanded",o)}
+ if(b){const o=b.parentElement.classList.toggle("open");b.setAttribute("aria-expanded",o)}
 });
-$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;for(const x of $("chips").children)x.setAttribute("aria-pressed",x===b);draw()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setCat(b.dataset.c)});
 $("q").addEventListener("input",draw);$("lic").addEventListener("change",draw);
 $("aiBtn").addEventListener("click",e=>{onlyAI=!onlyAI;e.currentTarget.setAttribute("aria-pressed",onlyAI);draw()});
 $("savedBtn").addEventListener("click",e=>{onlySaved=!onlySaved;e.currentTarget.setAttribute("aria-pressed",onlySaved);draw()});
 addEventListener("claude:export",e=>e.detail.setRows("#list",all.map(t=>({Category:t.c.name,Tool:t.n,"What it does":t.w,"Why it fits":t.r,"How to earn":t.m,License:LIC[t.l],AI:t.ai?"Yes":"",Link:t.u}))));
 draw();
+
+// entrance and scroll reveals
+if(window.gsap&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ const tl=gsap.timeline({defaults:{ease:"power3.out",duration:1}});
+ tl.from("#scene",{opacity:0,duration:1.6}).from(".line>span",{yPercent:110,stagger:.1},"-=1.2").from(".ui",{y:24,opacity:0,stagger:.07},"-=.7");
+ gsap.utils.toArray(".sechead").forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.9,scrollTrigger:{trigger:h,start:"top 85%"}}));
+ ScrollTrigger.batch(".card",{start:"top 92%",onEnter:b=>gsap.from(b,{y:60,opacity:0,rotateX:-25,stagger:.04,duration:.8,ease:"power3.out"})});
+}
+
+// 3D constellation hero
+if(window.THREE){
+ const cv=$("scene"),small=innerWidth<760;
+ const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!small,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.set(0,0,10);
+ const world=new THREE.Group();scene.add(world);
+ const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,1),new THREE.MeshBasicMaterial({color:0xff2e7e,wireframe:true,transparent:true,opacity:.55}));
+ const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,0),new THREE.MeshBasicMaterial({color:0x7b5cff,wireframe:true,transparent:true,opacity:.8}));
+ const glowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d"),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.25,"rgba(255,255,255,.6)");gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+ const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xff2e7e,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(6,6,1);
+ world.add(halo,core,inner);
+ // nodes on a fibonacci sphere, one per category
+ const N=CATS.length,R=3.3,pos=[],lineP=[];
+ CATS.forEach((c,i)=>{
+  const y=1-(i/(N-1))*2,rad=Math.sqrt(1-y*y),th=i*2.399963;
+  const p=new THREE.Vector3(Math.cos(th)*rad*R,y*R,Math.sin(th)*rad*R);pos.push(p);
+  const col=new THREE.Color(c.col);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  const sz=.35+Math.min(c.items.length+c.ai.length,25)*.022;s.scale.set(sz,sz,1);s.position.copy(p);world.add(s);
+  lineP.push(0,0,0,p.x,p.y,p.z);
+ });
+ for(let i=0;i<N;i++){const a=pos[i],b=pos[(i+5)%N];lineP.push(a.x,a.y,a.z,b.x,b.y,b.z)}
+ const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(lineP,3));
+ world.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x3de0ff,transparent:true,opacity:.16})));
+ // star field
+ const SN=small?700:1800,sp=new Float32Array(SN*3);
+ for(let i=0;i<SN;i++){const r=8+Math.random()*30,t=Math.random()*6.283,u=Math.acos(2*Math.random()-1);sp[i*3]=r*Math.sin(u)*Math.cos(t);sp[i*3+1]=r*Math.sin(u)*Math.sin(t);sp[i*3+2]=r*Math.cos(u)-10}
+ const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(sp,3));
+ const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xaab8ff,size:.06,transparent:true,opacity:.8}));scene.add(stars);
+ // orbit ring
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(4.3,.008,8,160),new THREE.MeshBasicMaterial({color:0x7b5cff,transparent:true,opacity:.5}));ring.rotation.x=1.25;world.add(ring);
+
+ let mx=0,my=0,tx=0,ty=0,visible=true,sy=0;
+ addEventListener("pointermove",e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+ addEventListener("scroll",()=>{sy=scrollY},{passive:true});
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();world.position.x=w>900?3:0;world.position.y=w>900?0:-.6;world.scale.setScalar(w>900?1:.8)}
+ new ResizeObserver(size).observe(cv);size();
+ new IntersectionObserver(([en])=>{visible=en.isIntersecting;if(visible&&!reduce)loop()}).observe(cv);
+ function frame(t){
+  mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  world.rotation.y=t*.00012+mx*.9;world.rotation.x=my*.5+sy*.0008;
+  core.rotation.x=t*.0004;core.rotation.y=t*.0003;inner.rotation.y=-t*.0006;
+  halo.material.opacity=.3+Math.sin(t*.002)*.08;
+  stars.rotation.y=t*.00002;cam.position.z=10+sy*.004;
+  renderer.render(scene,cam);
+ }
+ function loop(t=performance.now()){if(!visible)return;frame(t);requestAnimationFrame(loop)}
+ reduce?frame(0):loop();
+}
 }
 </script>
 </body>

@@ -10,7 +10,7 @@ A searchable, single-page library of **394 entries** across **36 categories**, w
 - Expandable rows with "Why it fits you" and "How to earn with it"
 - "AI tools only" filter
 - Save favourites (stored in your browser)
-- Light and dark themes follow your system
+- Immersive dark 3D design: Three.js constellation hero, tilt cards, glass panels
 
 ## Run locally
 Open `index.html` in any browser. No build step, no dependencies.
