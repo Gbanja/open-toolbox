@@ -84,7 +84,7 @@ nav.top a.cta{background:var(--ink);color:#05070f}
 .sechead p{color:var(--soft);max-width:44ch;margin:0}
 #deck{background:linear-gradient(180deg,var(--bg),var(--bg2))}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px;perspective:1100px}
-.card{position:relative;text-align:left;border-radius:22px;padding:22px 20px 20px;cursor:pointer;transform-style:preserve-3d;transition:transform .25s ease,border-color .25s;min-height:170px;display:flex;flex-direction:column;overflow:hidden}
+.card{position:relative;text-align:left;border-radius:22px;padding:22px 20px 20px;cursor:pointer;transform-style:preserve-3d;transition:border-color .25s;min-height:170px;display:flex;flex-direction:column;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,46,126,.28),transparent 60%);opacity:0;transition:opacity .25s}
 .card:hover{border-color:rgba(255,46,126,.5)}.card:hover::before{opacity:1}
 .card .orb{width:38px;height:38px;border-radius:50%;margin-bottom:auto;background:radial-gradient(circle at 30% 30%,#fff,var(--c) 40%,transparent 72%);box-shadow:0 0 24px var(--c);transform:translateZ(40px)}
@@ -673,10 +673,10 @@ const cardsEl=$("cards");
 cardsEl.addEventListener("pointermove",e=>{
  const k=e.target.closest(".card");if(!k||reduce)return;
  const r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
- k.style.transform=`rotateX(${(.5-y)*14}deg) rotateY(${(x-.5)*16}deg) translateZ(6px)`;
+ window.gsap?gsap.to(k,{rotateX:(.5-y)*14,rotateY:(x-.5)*16,z:6,duration:.3,overwrite:"auto"}):k.style.transform=`rotateX(${(.5-y)*14}deg) rotateY(${(x-.5)*16}deg)`;
  k.style.setProperty("--mx",x*100+"%");k.style.setProperty("--my",y*100+"%");
 });
-cardsEl.addEventListener("pointerout",e=>{const k=e.target.closest(".card");if(k&&!k.contains(e.relatedTarget))k.style.transform=""});
+cardsEl.addEventListener("pointerout",e=>{const k=e.target.closest(".card");if(k&&!k.contains(e.relatedTarget))window.gsap?gsap.to(k,{rotateX:0,rotateY:0,z:0,duration:.5,overwrite:"auto"}):k.style.transform=""});
 cardsEl.addEventListener("click",e=>{const k=e.target.closest(".card");if(!k)return;setCat(k.dataset.go);$("explore").scrollIntoView({behavior:reduce?"auto":"smooth"})});
 
 // chips
@@ -716,7 +716,8 @@ if(window.gsap&&!reduce){
  const tl=gsap.timeline({defaults:{ease:"power3.out",duration:1}});
  tl.from("#scene",{opacity:0,duration:1.6}).from(".line>span",{yPercent:110,stagger:.1},"-=1.2").from(".ui",{y:24,opacity:0,stagger:.07},"-=.7");
  gsap.utils.toArray(".sechead").forEach(h=>gsap.from(h,{y:40,opacity:0,duration:.9,scrollTrigger:{trigger:h,start:"top 85%"}}));
- ScrollTrigger.batch(".card",{start:"top 92%",onEnter:b=>gsap.from(b,{y:60,opacity:0,rotateX:-25,stagger:.04,duration:.8,ease:"power3.out"})});
+ gsap.set(".card",{y:60,opacity:0,rotateX:-25});
+ ScrollTrigger.batch(".card",{start:"top 95%",once:true,onEnter:b=>gsap.to(b,{y:0,opacity:1,rotateX:0,stagger:.04,duration:.8,ease:"power3.out",overwrite:"auto"})});
 }
 
 // 3D constellation hero

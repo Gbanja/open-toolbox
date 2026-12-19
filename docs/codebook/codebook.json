@@ -81,7 +81,7 @@
   {
    "path": "index.html",
    "group": "core",
-   "lines": 775,
+   "lines": 776,
    "kind": "HTML",
    "title": "The whole app",
    "plain": "Holds the styles, the header, list and footer markup, the <code>CATS</code> data and the script that filters and renders. Counts in the header are computed from the data, so they never drift.",
@@ -143,7 +143,7 @@
   {
    "path": "README.md",
    "group": "docs",
-   "lines": 22,
+   "lines": 101,
    "kind": "Markdown",
    "title": "Front door",
    "plain": "What the project is, its features and how to run it."
@@ -151,7 +151,7 @@
   {
    "path": "docs/ARCHITECTURE.md",
    "group": "docs",
-   "lines": 9,
+   "lines": 10,
    "kind": "Markdown",
    "title": "How it is built",
    "plain": "Short summary of data, rendering, state and styling.",
@@ -181,7 +181,7 @@
   {
    "path": "docs/CHANGELOG.md",
    "group": "docs",
-   "lines": 8,
+   "lines": 14,
    "kind": "Markdown",
    "title": "Changelog",
    "plain": "Release notes."

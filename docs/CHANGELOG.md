@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1 (2026-12-19)
+- README rebuilt with screenshots and badges (docs/images/); fixed category cards staying tilted after their entrance animation.
+
 ## 1.2.0 (2026-12-19)
 - Immersive 3D redesign: Three.js constellation hero (one node per category), 3D tilt category cards, glass filter bar, GSAP entrance and scroll reveals. Reduced-motion users get a still frame.
 
