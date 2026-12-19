@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Toolbox</title>
-<meta name="claude:search" content="A searchable library of free, open-source tools on GitHub, grouped into dozens of categories from design and video to data analysis, office work, psychology research and books. Each entry explains what the tool does, why it matters to a developer and IT technician, and how it can earn money. Filter by category or license, search, and save favourites. Similar to awesome-lists or an open-source alternatives directory.">
+<meta name="claude:search" content="A searchable library of free, open-source tools on GitHub, grouped into dozens of categories from design and video to data analysis, office work, psychology research and books. Each category has a small AI tools section. Each entry explains what the tool does, why it matters to a developer and IT technician, and how it can earn money. Filter by category or license, search, and save favourites. Similar to awesome-lists or an open-source alternatives directory.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@ header h1{font-size:clamp(34px,6vw,56px);font-weight:900;max-width:16ch}
  <div class="wrap">
   <h1>Free tools that can pay your bills</h1>
   <p class="lead">Open-source software from GitHub for design, code, data, office work, research and more. Every entry says what it does, why it fits your path, and how it can earn money.</p>
-  <div class="stats"><div><b id="nTools"></b><span>tools</span></div><div><b id="nCats"></b><span>categories</span></div><div><b id="nSaved">0</b><span>saved by you</span></div></div>
+  <div class="stats"><div><b id="nTools"></b><span>tools</span></div><div><b id="nAI"></b><span>AI tools</span></div><div><b id="nCats"></b><span>categories</span></div><div><b id="nSaved">0</b><span>saved by you</span></div></div>
   <div class="searchbar">
    <input id="q" type="search" placeholder="Search tools, uses or ways to earn, e.g. invoices, subtitles, Excel" aria-label="Search tools">
    <select id="lic" aria-label="Filter by license">
@@ -51,6 +51,7 @@ header h1{font-size:clamp(34px,6vw,56px);font-weight:900;max-width:16ch}
     <option value="S">Source-available, read terms</option>
     <option value="R">Learning resource</option>
    </select>
+   <button id="aiBtn" aria-pressed="false">AI tools only</button>
    <button id="savedBtn" aria-pressed="false">Saved only</button>
   </div>
   <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
@@ -71,6 +72,10 @@ section.cat{margin:0 0 40px}
 .what{color:var(--soft)}
 .tag{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
 .tag.S{border-color:var(--acc);color:var(--acc2)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag.ai{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.aisub{margin-top:10px;padding:4px 16px 4px;border-inline-start:4px solid var(--acc);background:light-dark(#fdf0f5,#1a1236)}
+.aisub>h3{font-size:19px;padding:12px 4px 4px;color:var(--acc2)}
 .detail{display:none;padding:0 4px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 28px}
 .row.open .detail{display:grid}
 .row.open>button h3{color:var(--acc2)}
@@ -123,9 +128,6 @@ const CATS=[
 ["darktable",G+"darktable-org/darktable","RAW photo developing, a Lightroom alternative.","Edit event photos in batches.","Photography editing packages.","C"],
 ["Graphite",G+"GraphiteEditor/Graphite","Node-based vector and raster editor, still maturing.","Experiment with procedural graphics.","Generative brand patterns.","P"],
 ["Pixelorama",G+"Orama-Interactive/Pixelorama","Pixel art and sprite animation.","Assets for games you build.","Game sprites, retro art.","P"],
-["Upscayl",G+"upscayl/upscayl","AI image upscaling on your PC.","Rescue blurry logos clients send you.","Restore old photos, upscale logos.","C"],
-["rembg",G+"danielgatis/rembg","AI background removal from the command line or API.","Automate product cut-outs in scripts.","Bulk product photos for online shops.","P"],
-["IOPaint",G+"Sanster/IOPaint","AI object and watermark removal, inpainting.","Clean images without Photoshop skills.","Photo retouching jobs.","P"],
 ["Squoosh",G+"GoogleChromeLabs/squoosh","Image compression in the browser.","Make every site you build load faster.","Speed optimisation add-on.","P"],
 ["Lucide",G+"lucide-icons/lucide","Clean open-source icon set.","Consistent icons across your apps.","Better-looking UIs for clients.","P"],
 ["Tabler Icons",G+"tabler/tabler-icons","5,000+ free SVG icons.","Icons for dashboards like PulseDesk.","Faster UI work.","P"],
@@ -156,10 +158,6 @@ const CATS=[
 ["Ardour",G+"Ardour/ardour","Professional digital audio workstation.","Record the church choir properly.","Music recording and mixing.","C"],
 ["LMMS",G+"LMMS/lmms","Beat making and music production.","Fits your music goals.","Beats, jingles, intro music.","C"],
 ["MuseScore",G+"musescore/MuseScore","Music notation and sheet music.","Write parts for choir members.","Arranging and transcription.","C"],
-["faster-whisper",G+"SYSTRAN/faster-whisper","Fast offline speech-to-text.","Subtitles and meeting notes offline.","Transcription and subtitle services.","P"],
-["Whisper",G+"openai/whisper","OpenAI's open speech recognition model.","The model behind most transcription tools.","Transcription in many languages.","P"],
-["Ultimate Vocal Remover",G+"Anjok07/ultimatevocalremovergui","AI separation of vocals and instruments.","Backing tracks for choir practice.","Karaoke and instrumental tracks.","P"],
-["Kokoro",G+"hexgrad/kokoro","Small, high-quality text-to-speech.","Voice your videos without a mic.","Voice-overs, audiobooks.","P"],
 ["Audiobookshelf",G+"advplyr/audiobookshelf","Self-hosted audiobook and podcast server.","Your own audio library.","Host audio content for a church or school.","C"]]},
 {id:"web",name:"Web frontend",blurb:"Your website side hustle: frameworks, UI kits and animation.",items:[
 ["Tailwind CSS",G+"tailwindlabs/tailwindcss","Utility-first CSS framework.","Build custom designs fast.","Every client site.","P"],
@@ -478,27 +476,133 @@ const CATS=[
 ["HackTricks",G+"HackTricks-wiki/hacktricks","Pentesting knowledge base.","Course companion.","Pentesting.","R"],
 ["PayloadsAllTheThings",G+"swisskyrepo/PayloadsAllTheThings","Payload reference.","Lab cheat sheet.","Pentesting.","R"]]}
 ];
+// AI tools per category: same 6-item shape as items. Rendered as a mini "AI tools" section in each category.
+const AI={
+design:[
+["Krita AI Diffusion",G+"Acly/krita-ai-diffusion","Generate, inpaint and extend images inside Krita.","AI help without leaving your drawing app.","Concept art, ad visuals, quick mockups.","C"],
+["InvokeAI",G+"invoke-ai/InvokeAI","Professional AI image studio with canvas and layers.","Designer-friendly AI generation.","Marketing graphics and product visuals.","P"],
+["Upscayl",G+"upscayl/upscayl","AI image upscaling on your PC.","Rescue blurry logos clients send you.","Restore old photos, upscale logos.","C"],
+["rembg",G+"danielgatis/rembg","AI background removal from the command line or API.","Automate product cut-outs in scripts.","Bulk product photos for online shops.","P"],
+["IOPaint",G+"Sanster/IOPaint","AI object and watermark removal, inpainting.","Clean images without Photoshop skills.","Photo retouching jobs.","P"]],
+uiux:[
+["screenshot-to-code",G+"abi/screenshot-to-code","Turns a screenshot or mockup into HTML, Tailwind or React code.","Rebuild a client's old site fast.","Faster website redesigns.","P"],
+["OpenUI",G+"wandb/openui","Describe a UI in words and get live HTML.","Quick concepts during client meetings.","Rapid prototypes.","P"],
+["Onlook",G+"onlook-dev/onlook","Visual, AI-assisted editor for React and Tailwind apps.","Design directly in your Next.js code.","Faster UI iterations.","P"]],
+video:[
+["MoneyPrinterTurbo",G+"harry0703/MoneyPrinterTurbo","Generates short videos from a topic: script, stock footage, voice, subtitles.","Batch content for faceless channels.","Short-form video packages.","P"],
+["ShortGPT",G+"RayVentura/ShortGPT","Automates YouTube Shorts and TikTok creation.","Content automation.","Social video services.","P"],
+["Video2X",G+"k4yt3x/video2x","AI video upscaling and frame interpolation.","Sharpen old event footage.","Video restoration.","C"],
+["Wan 2.1",G+"Wan-Video/Wan2.1","Open text-to-video and image-to-video model.","Generate clips for ads.","AI video ads; needs a strong GPU.","P"],
+["LTX-Video",G+"Lightricks/LTX-Video","Fast open video generation model.","Quicker AI clips.","AI b-roll; read its model license.","S"]],
+audio:[
+["faster-whisper",G+"SYSTRAN/faster-whisper","Fast offline speech-to-text.","Subtitles and meeting notes offline.","Transcription and subtitle services.","P"],
+["Whisper",G+"openai/whisper","OpenAI's open speech recognition model.","The model behind most transcription tools.","Transcription in many languages.","P"],
+["WhisperX",G+"m-bain/whisperX","Whisper with word timings and speaker labels.","Know who said what in meetings.","Interview and meeting transcripts.","P"],
+["Demucs",G+"facebookresearch/demucs","Separates vocals, drums, bass and other stems.","Isolate parts for choir practice.","Remixes and backing tracks.","P"],
+["Ultimate Vocal Remover",G+"Anjok07/ultimatevocalremovergui","AI separation of vocals and instruments.","Backing tracks for choir practice.","Karaoke and instrumental tracks.","P"],
+["Kokoro",G+"hexgrad/kokoro","Small, high-quality text-to-speech.","Voice your videos without a mic.","Voice-overs, audiobooks.","P"],
+["Chatterbox",G+"resemble-ai/chatterbox","Expressive text-to-speech with voice cloning.","Natural voice-overs.","Voice work; clone only voices you have permission to use.","P"],
+["AudioCraft",G+"facebookresearch/audiocraft","MusicGen and AudioGen for music and sound effects.","Experiment with AI music.","Model weights are non-commercial; read before selling output.","S"]],
+web:[
+["bolt.diy",G+"stackblitz-labs/bolt.diy","Prompt-to-full-stack app builder you can run with any LLM.","Generate first drafts of client sites.","Faster site and app delivery.","P"],
+["Dyad",G+"dyad-sh/dyad","Local, open AI app builder (Lovable-style).","Build apps privately on your PC.","Rapid client prototypes.","P"],
+["screenshot-to-code",G+"abi/screenshot-to-code","Screenshot or mockup to working code.","Copy a layout a client likes.","Redesign jobs.","P"]],
+backend:[
+["Vercel AI SDK",G+"vercel/ai","TypeScript toolkit for chat, streaming and tool calls.","Add AI to your Next.js apps.","AI features clients pay extra for.","P"],
+["LiteLLM",G+"BerriAI/litellm","One API for 100+ AI models, with cost tracking.","Swap AI providers without rewrites.","Cheaper, reliable AI backends.","P"],
+["FastMCP",G+"jlowin/fastmcp","Build MCP servers that let AI agents use your app.","Expose PulseDesk to AI assistants.","AI integrations for companies.","P"],
+["MCP servers",G+"modelcontextprotocol/servers","Reference MCP servers for files, Git, databases and more.","Learn the agent-tool standard.","Agent integrations.","P"]],
+db:[
+["Vanna",G+"vanna-ai/vanna","Ask questions in English, get SQL and answers.","Query MySQL without writing SQL.","Self-service reporting for managers.","P"],
+["WrenAI",G+"Canner/WrenAI","Text-to-SQL and AI business intelligence.","Natural-language dashboards.","BI for small companies.","C"],
+["Chat2DB",G+"CodePhiliaX/Chat2DB","AI-assisted SQL client.","Write and explain queries.","Database work; check its license.","S"],
+["pgvector",G+"pgvector/pgvector","Vector search inside PostgreSQL.","AI search without a new database.","RAG on Supabase/Postgres.","P"]],
+office:[
+["Docling",G+"docling-project/docling","Reads PDFs, Word and slides into clean structured data for AI.","Extract tables from reports.","Document automation.","P"],
+["MarkItDown",G+"microsoft/markitdown","Office files and PDFs to Markdown for AI.","Feed documents to AI.","Document pipelines.","P"],
+["Presenton",G+"presenton/presenton","AI presentation generator with PowerPoint export.","Decks from a prompt or notes.","Pitch and training decks.","P"],
+["Open Notebook",G+"lfnovo/open-notebook","Open NotebookLM alternative: chat with sources, make podcasts.","Study and summarise documents.","Research summaries for clients.","P"]],
+data:[
+["PandasAI",G+"sinaptik-ai/pandas-ai","Chat with spreadsheets and data in plain English.","Analyse Excel files by asking.","Quick insights for small businesses.","P"],
+["Jupyter AI",G+"jupyterlab/jupyter-ai","AI assistant inside JupyterLab.","Learn analysis with help.","Faster analysis work.","P"],
+["Vanna",G+"vanna-ai/vanna","Text-to-SQL over your database.","Answers from data without SQL.","Reporting tools.","P"],
+["WrenAI",G+"Canner/WrenAI","AI BI: ask questions, get charts.","Natural-language dashboards.","BI consulting.","C"]],
+auto:[
+["Langflow",G+"langflow-ai/langflow","Visual builder for AI agents and workflows.","Drag-and-drop agents.","AI automations for clients.","P"],
+["CrewAI",G+"crewAIInc/crewAI","Teams of AI agents with roles working together.","Multi-step business agents.","Agent automations.","P"],
+["AutoGen",G+"microsoft/autogen","Microsoft's multi-agent framework.","Agents that talk to each other.","Complex automations.","P"],
+["Skyvern",G+"Skyvern-AI/skyvern","AI that fills forms and navigates websites.","Automate web portals.","Data entry automation.","C"],
+["browser-use",G+"browser-use/browser-use","AI agents that drive a browser.","Automate web chores.","Automation services.","P"]],
+devops:[
+["K8sGPT",G+"k8sgpt-ai/k8sgpt","Scans Kubernetes clusters and explains problems in plain English.","Learn Kubernetes troubleshooting.","DevOps support.","P"],
+["HolmesGPT",G+"robusta-dev/holmesgpt","AI agent that investigates alerts and outages.","Root-cause help for servers.","Incident support.","P"],
+["OpenHands",G+"All-Hands-AI/OpenHands","Autonomous AI software engineer.","Hand it routine fixes.","Deliver more projects.","P"]],
+monitor:[
+["Keep",G+"keephq/keep","AIOps alert management: dedupe and correlate alerts.","Less alert noise.","Monitoring services.","P"],
+["HolmesGPT",G+"robusta-dev/holmesgpt","AI investigation of alerts.","Faster diagnosis.","Incident response.","P"]],
+security:[
+["PentestGPT",G+"GreyDGL/PentestGPT","AI pentesting agent from a USENIX Security paper, tuned for CTFs.","Best AI companion for your Kali labs.","Faster authorized tests; learning.","P"],
+["Strix",G+"usestrix/strix","Autonomous AI agents that test apps in a Docker sandbox.","Scan your own apps and repos.","Authorized web app tests.","P"],
+["PentAGI",G+"vxcontrol/pentagi","Multi-agent system that plans and runs pentests and writes reports.","See full workflows automated.","Authorized assessments with reports.","P"],
+["CAI",G+"aliasrobotics/cai","Framework for building offensive and defensive security agents.","Build your own agents.","Free for research; check license for paid work.","S"],
+["Shannon",G+"KeygraphHQ/shannon","Reads source code, then attacks the running app.","Whitebox testing of your projects.","Code-aware audits; check license.","S"],
+["HexStrike AI",G+"0x4m4/hexstrike-ai","Connects AI assistants to 150+ security tools over MCP.","Drive Kali tools from Claude.","Faster authorized tests.","P"],
+["garak",G+"NVIDIA/garak","Scans chatbots and LLMs for weaknesses.","Test the AI bots you sell.","AI security audits.","P"],
+["PyRIT",G+"Azure/PyRIT","Microsoft's toolkit for red-teaming AI systems.","Attack-test AI apps.","AI red-team services.","P"],
+["promptfoo",G+"promptfoo/promptfoo","Tests and red-teams AI apps for prompt injection.","Check chatbots before handover.","AI quality and security testing.","P"]],
+maps:[
+["segment-geospatial",G+"opengeos/segment-geospatial","AI segmentation of satellite and drone images.","Map buildings and roads automatically.","GIS projects for NGOs.","P"],
+["GeoAI",G+"opengeos/geoai","AI tools for geospatial data.","Learn AI mapping.","Mapping consultancy.","P"]],
+support:[
+["Onyx",G+"onyx-dot-app/onyx","AI search and chat over company docs, tickets and wikis.","AI brain for an IT support archive.","Internal AI assistants.","P"],
+["AnythingLLM",G+"Mintplex-Labs/anything-llm","Chat with documents, multi-user.","Bot over IT procedures.","Support knowledge bots.","P"]],
+docs:[
+["Khoj",G+"khoj-ai/khoj","AI second brain over your notes and documents.","Search your learning notes.","Personal knowledge assistants.","C"],
+["Open Notebook",G+"lfnovo/open-notebook","Chat with sources, summaries, podcasts.","Study faster.","Research services.","P"],
+["Onyx",G+"onyx-dot-app/onyx","AI search across workplace tools.","Company-wide answers.","Enterprise search setups.","P"]],
+writing:[
+["STORM",G+"stanford-oval/storm","Researches a topic and writes a cited, Wikipedia-style article.","Draft long reports with sources.","Research writing services.","P"],
+["GPT Researcher",G+"assafelovic/gpt-researcher","Autonomous agent that researches online and writes reports.","Market research in minutes.","Client research reports.","P"]],
+books:[
+["ebook2audiobook",G+"DrewThomasson/ebook2audiobook","Turns ebooks into audiobooks with AI voices.","Listen to books on the go.","Audiobook versions for authors (with rights).","P"],
+["Open Notebook",G+"lfnovo/open-notebook","Summarise and question books and papers.","Study books faster.","Book summaries for study.","P"]],
+psych:[
+["PaperQA2",G+"Future-House/paper-qa","Answers questions from scientific papers with citations.","Read psychology research faster.","Literature reviews.","P"],
+["STORM",G+"stanford-oval/storm","Cited research write-ups.","Explore a psychology topic.","Research assistance.","P"]],
+learn:[
+["Generative AI for Beginners",G+"microsoft/generative-ai-for-beginners","21-lesson course on building with generative AI.","Structured AI learning.","AI skills to sell.","R"],
+["awesome-llm-apps",G+"Shubhamsaboo/awesome-llm-apps","Collection of working AI agent and RAG apps.","Copy patterns for your projects.","Product ideas.","R"],
+["Prompt engineering tutorial",G+"anthropics/prompt-eng-interactive-tutorial","Interactive prompt engineering course.","Better AI results.","Prompting skills.","R"]]
+};
+CATS.forEach(c=>c.ai=AI[c.id]||[]);
 
 const LIC={P:"Permissive",C:"Copyleft",S:"Read terms",R:"Resource"};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let saved=new Set(),cat="all",onlySaved=false;
+let saved=new Set(),cat="all",onlySaved=false,onlyAI=false;
 try{saved=new Set(JSON.parse(localStorage.getItem("ot-saved")||"[]"))}catch(e){}
 const persist=()=>{try{localStorage.setItem("ot-saved",JSON.stringify([...saved]))}catch(e){};$("nSaved").textContent=saved.size};
-const all=CATS.flatMap(c=>c.items.map(i=>({c,n:i[0],u:i[1],w:i[2],r:i[3],m:i[4],l:i[5]})));
+const mk=(c,i,ai)=>({c,n:i[0],u:i[1],w:i[2],r:i[3],m:i[4],l:i[5],ai});
+const AICATS=["ai","aimedia"];
+const all=CATS.flatMap(c=>[...c.items.map(i=>mk(c,i,AICATS.includes(c.id))),...c.ai.map(i=>mk(c,i,true))]);
+const nAI=all.filter(t=>t.ai).length;
+$("nAI").textContent=nAI;
 $("nTools").textContent=all.length;$("nCats").textContent=CATS.length;persist();
 
 $("chips").innerHTML=[["all","All"],...CATS.map(c=>[c.id,c.name])].map(([id,n])=>`<button data-c="${id}" aria-pressed="${id==="all"}">${esc(n)}</button>`).join("");
 
 function rows(){
  const q=$("q").value.trim().toLowerCase(),l=$("lic").value;
- return all.filter(t=>(cat==="all"||t.c.id===cat)&&(!l||t.l===l)&&(!onlySaved||saved.has(t.n))&&(!q||[t.n,t.w,t.r,t.m,t.c.name].join(" ").toLowerCase().includes(q)));
+ return all.filter(t=>(cat==="all"||t.c.id===cat)&&(!l||t.l===l)&&(!onlySaved||saved.has(t.n))&&(!onlyAI||t.ai)&&(!q||[t.n,t.w,t.r,t.m,t.c.name].join(" ").toLowerCase().includes(q)));
 }
+const row=t=>`<div class="row"><button aria-expanded="false"><h3>${esc(t.n)}</h3><span class="what">${esc(t.w)}</span><span class="tags">${t.ai?'<span class="tag ai">AI</span>':''}<span class="tag ${t.l}">${LIC[t.l]}</span></span></button><div class="detail"><div><h4>Why it fits you</h4><p>${esc(t.r)}</p></div><div><h4>How to earn with it</h4><p>${esc(t.m)}</p></div><div class="acts"><a href="${esc(t.u)}" target="_blank" rel="noopener">Open repository</a><button data-s="${esc(t.n)}" aria-pressed="${saved.has(t.n)}">${saved.has(t.n)?"Saved":"Save"}</button></div></div></div>`;
 function draw(){
  const r=rows();
  $("count").textContent=`Showing ${r.length} of ${all.length} tools`;
  if(!r.length){$("list").innerHTML=`<p class="empty">No tools match. Clear the search or pick All.</p>`;return}
- $("list").innerHTML=CATS.filter(c=>r.some(t=>t.c===c)).map(c=>`<section class="cat" id="${c.id}"><div class="cathead"><h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div>${r.filter(t=>t.c===c).map(t=>`<div class="row"><button aria-expanded="false"><h3>${esc(t.n)}</h3><span class="what">${esc(t.w)}</span><span class="tag ${t.l}">${LIC[t.l]}</span></button><div class="detail"><div><h4>Why it fits you</h4><p>${esc(t.r)}</p></div><div><h4>How to earn with it</h4><p>${esc(t.m)}</p></div><div class="acts"><a href="${esc(t.u)}" target="_blank" rel="noopener">Open repository</a><button data-s="${esc(t.n)}" aria-pressed="${saved.has(t.n)}">${saved.has(t.n)?"Saved":"Save"}</button></div></div></div>`).join("")}</section>`).join("");
+ $("list").innerHTML=CATS.filter(c=>r.some(t=>t.c===c)).map(c=>{
+  const main=r.filter(t=>t.c===c&&!c.ai.some(i=>i[0]===t.n&&i[1]===t.u)),ai=r.filter(t=>t.c===c&&c.ai.some(i=>i[0]===t.n&&i[1]===t.u));
+  return `<section class="cat" id="${c.id}"><div class="cathead"><h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div>${main.map(row).join("")}${ai.length?`<div class="aisub"><h3>AI tools for ${esc(c.name.toLowerCase())}</h3>${ai.map(row).join("")}</div>`:""}</section>`}).join("");
 }
 $("list").addEventListener("click",e=>{
  const s=e.target.closest("[data-s]");
@@ -508,8 +612,9 @@ $("list").addEventListener("click",e=>{
 });
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;for(const x of $("chips").children)x.setAttribute("aria-pressed",x===b);draw()});
 $("q").addEventListener("input",draw);$("lic").addEventListener("change",draw);
+$("aiBtn").addEventListener("click",e=>{onlyAI=!onlyAI;e.currentTarget.setAttribute("aria-pressed",onlyAI);draw()});
 $("savedBtn").addEventListener("click",e=>{onlySaved=!onlySaved;e.currentTarget.setAttribute("aria-pressed",onlySaved);draw()});
-addEventListener("claude:export",e=>e.detail.setRows("#list",all.map(t=>({Category:t.c.name,Tool:t.n,"What it does":t.w,"Why it fits":t.r,"How to earn":t.m,License:LIC[t.l],Link:t.u}))));
+addEventListener("claude:export",e=>e.detail.setRows("#list",all.map(t=>({Category:t.c.name,Tool:t.n,"What it does":t.w,"Why it fits":t.r,"How to earn":t.m,License:LIC[t.l],AI:t.ai?"Yes":"",Link:t.u}))));
 draw();
 }
 </script>

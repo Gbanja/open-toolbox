@@ -1,4 +1,8 @@
 # Changelog
 
+## 1.1.0 (2026-12-19)
+- Added an "AI tools" section to 20 categories: 75 entries, including AI pentesting agents (PentestGPT, Strix, PentAGI, CAI, Shannon, HexStrike AI) and AI-app security testers (garak, PyRIT, promptfoo) in Security.
+- New "AI tools only" filter and AI counter.
+
 ## 1.0.0 (2026-12-19)
 - First release: 326 tools in 36 categories, search, category and license filters, saved favourites, light and dark themes.
