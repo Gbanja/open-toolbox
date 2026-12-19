@@ -1,0 +1,8 @@
+# Architecture
+
+Open Toolbox is one static file, `index.html`, with no build step.
+
+- **Data:** the `CATS` array in the script holds categories. Each tool is a 6-item array: `[name, url, what it does, why it fits, how to earn, license]`. License codes: `P` permissive, `C` copyleft, `S` source-available, `R` resource.
+- **Rendering:** `draw()` filters the flattened list by category, license, search text and saved state, then builds HTML with template strings. All data passes through `esc()` before insertion.
+- **State:** saved tools live in `localStorage` under `ot-saved`, wrapped in try/catch so the page works without storage.
+- **Styling:** CSS custom properties with `light-dark()` for themes; fonts Red Hat Display and Red Hat Text from Google Fonts.

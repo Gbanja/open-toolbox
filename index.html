@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Toolbox</title>
+<meta name="claude:search" content="A searchable library of free, open-source tools on GitHub, grouped into dozens of categories from design and video to data analysis, office work, psychology research and books. Each entry explains what the tool does, why it matters to a developer and IT technician, and how it can earn money. Filter by category or license, search, and save favourites. Similar to awesome-lists or an open-source alternatives directory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--band:#0b1f4b;--bg:light-dark(#f5f7fb,#070f26);--panel:light-dark(#fff,#0f1d3f);--ink:light-dark(#0b1f4b,#e8edf8);--soft:light-dark(#4a5878,#a9b5d0);--line:light-dark(#dde3ef,#1f2f57);--acc:#e0115f;--acc2:light-dark(#b30d4b,#ff4f8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:var(--acc2)}button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:44px 0 0}
+header h1{font-size:clamp(34px,6vw,56px);font-weight:900;max-width:16ch}
+.lead{color:#c9d3ec;max-width:62ch;margin:14px 0 0;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin:26px 0 0}
+.stats b{display:block;font:900 34px/1 "Red Hat Display",sans-serif;color:#fff}
+.stats span{color:#9fb0d6;font-size:14px}
+.searchbar{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding-bottom:22px}
+.searchbar input{flex:1 1 280px;height:52px;border-radius:10px;border:0;padding:0 18px;font-size:17px;background:#fff;color:#0b1f4b}
+.searchbar select,.searchbar button{height:52px;border-radius:10px;border:1px solid #2c4580;background:#13306b;color:#fff;padding:0 14px;cursor:pointer}
+.searchbar button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 18px;scrollbar-width:thin}
+.chips button{flex:none;height:40px;border-radius:999px;border:1px solid #2c4580;background:transparent;color:#dbe3f5;padding:0 14px;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:#fff;color:#0b1f4b;border-color:#fff;font-weight:600}
+</style>
+<header>
+ <div class="wrap">
+  <h1>Free tools that can pay your bills</h1>
+  <p class="lead">Open-source software from GitHub for design, code, data, office work, research and more. Every entry says what it does, why it fits your path, and how it can earn money.</p>
+  <div class="stats"><div><b id="nTools"></b><span>tools</span></div><div><b id="nCats"></b><span>categories</span></div><div><b id="nSaved">0</b><span>saved by you</span></div></div>
+  <div class="searchbar">
+   <input id="q" type="search" placeholder="Search tools, uses or ways to earn, e.g. invoices, subtitles, Excel" aria-label="Search tools">
+   <select id="lic" aria-label="Filter by license">
+    <option value="">Any license</option>
+    <option value="P">Permissive (MIT, Apache, BSD)</option>
+    <option value="C">Copyleft (GPL, AGPL, MPL)</option>
+    <option value="S">Source-available, read terms</option>
+    <option value="R">Learning resource</option>
+   </select>
+   <button id="savedBtn" aria-pressed="false">Saved only</button>
+  </div>
+  <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+ </div>
+</header>
+
+<style>
+main{padding:28px 0 60px}
+.count{color:var(--soft);margin:0 0 18px;font-size:15px}
+section.cat{margin:0 0 40px}
+.cathead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:4px}
+.cathead h2{font-size:clamp(24px,3.4vw,32px)}
+.cathead p{margin:0;color:var(--soft);flex:1 1 320px}
+.row{border-bottom:1px solid var(--line)}
+.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;width:100%;padding:14px 4px;cursor:pointer}
+.row>button:focus-visible{outline:3px solid var(--acc)}
+.row h3{font-size:18px;font-weight:700}
+.what{color:var(--soft)}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.tag.S{border-color:var(--acc);color:var(--acc2)}
+.detail{display:none;padding:0 4px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 28px}
+.row.open .detail{display:grid}
+.row.open>button h3{color:var(--acc2)}
+.detail h4{margin:0 0 2px;font:600 14px "Red Hat Text",sans-serif;color:var(--soft)}
+.detail p{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.acts a,.acts button{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:8px;text-decoration:none;font-weight:600;cursor:pointer}
+.acts a{background:var(--band);color:#fff}
+:root:not([data-theme=light]) .acts a{background:light-dark(var(--band),#2a4a94)}
+.acts button{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.acts button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.empty{padding:40px 0;color:var(--soft)}
+@media(max-width:700px){.row>button{grid-template-columns:minmax(0,1fr) auto}.what{grid-column:1/-1;grid-row:2}}
+</style>
+<main class="wrap">
+ <p class="count" id="count"></p>
+ <div id="list"></div>
+</main>
+
+<style>
+footer{background:var(--band);color:#c9d3ec;padding:36px 0}
+footer h2{color:#fff;font-size:24px;margin-bottom:10px}
+footer ul{margin:0;padding-left:20px;max-width:75ch}
+footer li{margin:4px 0}
+footer a{color:#ff8fb6}
+</style>
+<footer>
+ <div class="wrap">
+  <h2>Read before you charge money</h2>
+  <ul>
+   <li><b>Permissive</b> (MIT, Apache, BSD): use, change and sell work made with it.</li>
+   <li><b>Copyleft</b> (GPL, AGPL, MPL): free for paid client work; if you distribute a changed version, or run a changed AGPL app as a public service, share your changes.</li>
+   <li><b>Source-available</b>: free to self-host, but limits on reselling the tool itself or a paid license above a company size. Open the LICENSE file first.</li>
+   <li>Check each repo's last commit date. Projects move, rename and stop. Security tools are for systems you own or have written permission to test.</li>
+  </ul>
+  <p style="margin:18px 0 0">Compiled December 2026. Licenses summarised from memory; always confirm in the repo.</p>
+ </div>
+</footer>
+
+<script>
+{
+// [name, url, what it does, how it relates to you, how to earn, license P|C|S|R]
+const G="https://github.com/";
+const CATS=[
+{id:"design",name:"Graphic design",blurb:"Replace Photoshop, Illustrator and Canva for flyers, logos and social posts.",items:[
+["GIMP",G+"GNOME/gimp","Photo editing and retouching, a Photoshop alternative.","Your everyday image editor for client sites and flyers.","Photo cleanup, product photos, YouTube thumbnails.","C"],
+["Krita",G+"KDE/krita","Digital painting and illustration.","Draw original art instead of buying stock.","Illustrations, book covers, comic art.","C"],
+["Inkscape","https://gitlab.com/inkscape/inkscape","Vector graphics, an Illustrator alternative (GitLab).","Logos that stay sharp at any size.","Logos, banners, T-shirt and signboard designs.","C"],
+["Scribus",G+"scribusproject/scribus","Desktop publishing for print layouts.","Print programs for Morning Star and local events.","Church programs, brochures, magazines.","C"],
+["darktable",G+"darktable-org/darktable","RAW photo developing, a Lightroom alternative.","Edit event photos in batches.","Photography editing packages.","C"],
+["Graphite",G+"GraphiteEditor/Graphite","Node-based vector and raster editor, still maturing.","Experiment with procedural graphics.","Generative brand patterns.","P"],
+["Pixelorama",G+"Orama-Interactive/Pixelorama","Pixel art and sprite animation.","Assets for games you build.","Game sprites, retro art.","P"],
+["Upscayl",G+"upscayl/upscayl","AI image upscaling on your PC.","Rescue blurry logos clients send you.","Restore old photos, upscale logos.","C"],
+["rembg",G+"danielgatis/rembg","AI background removal from the command line or API.","Automate product cut-outs in scripts.","Bulk product photos for online shops.","P"],
+["IOPaint",G+"Sanster/IOPaint","AI object and watermark removal, inpainting.","Clean images without Photoshop skills.","Photo retouching jobs.","P"],
+["Squoosh",G+"GoogleChromeLabs/squoosh","Image compression in the browser.","Make every site you build load faster.","Speed optimisation add-on.","P"],
+["Lucide",G+"lucide-icons/lucide","Clean open-source icon set.","Consistent icons across your apps.","Better-looking UIs for clients.","P"],
+["Tabler Icons",G+"tabler/tabler-icons","5,000+ free SVG icons.","Icons for dashboards like PulseDesk.","Faster UI work.","P"],
+["Heroicons",G+"tailwindlabs/heroicons","Icons by the makers of Tailwind.","Pairs with your Tailwind projects.","Polished interfaces.","P"]]},
+{id:"uiux",name:"UI/UX and prototyping",blurb:"Plan screens before you code them and show clients mockups they can click.",items:[
+["Penpot",G+"penpot/penpot","Browser-based design and prototyping, a Figma alternative.","Mock up client sites before writing code.","Website and app mockups as a paid first phase.","C"],
+["Excalidraw",G+"excalidraw/excalidraw","Hand-drawn style whiteboard.","Sketch flows during client calls.","Wireframes and explainer diagrams.","P"],
+["draw.io desktop",G+"jgraph/drawio-desktop","Flowcharts and network diagrams.","Draw Orange-style network maps.","Network and system documentation.","P"],
+["Mermaid",G+"mermaid-js/mermaid","Diagrams written as text in Markdown.","Diagrams inside your docs/ folders.","Technical documentation services.","P"],
+["Storybook",G+"storybookjs/storybook","Build and showcase UI components in isolation.","Document your component library.","Design-system work for teams.","P"],
+["Open Props",G+"argyleink/open-props","Ready-made CSS design tokens.","Consistent spacing and colour fast.","Faster themed sites.","P"]]},
+{id:"video",name:"Video and motion",blurb:"Edit, record, subtitle and animate for YouTube, TikTok, churches and ads.",items:[
+["Kdenlive",G+"KDE/kdenlive","Full multi-track video editor.","Main editor for any video client.","Weddings, events, ads, YouTube.","C"],
+["Shotcut",G+"mltframework/shotcut","Lightweight cross-platform editor.","Runs on weaker laptops.","Quick social clips.","C"],
+["OpenShot",G+"OpenShot/openshot-qt","Beginner-friendly editor.","Teach others video basics.","Simple edits, training sessions.","C"],
+["OBS Studio",G+"obsproject/obs-studio","Screen recording and live streaming.","Stream church services, record tutorials.","Livestream packages for churches and events.","C"],
+["Cap",G+"CapSoftware/Cap","Screen recorder with share links, a Loom alternative.","Send walkthroughs to clients.","Course and demo videos.","C"],
+["FFmpeg",G+"FFmpeg/FFmpeg","Command-line engine to convert, cut and compress media.","Script video jobs; powers most video apps.","Batch processing, video tools.","C"],
+["HandBrake",G+"HandBrake/HandBrake","Video compression with a GUI.","Shrink videos for WhatsApp.","Compression and conversion services.","C"],
+["Auto-Editor",G+"WyattBlue/auto-editor","Cuts silence and dead air automatically.","Halve your editing time.","Faster podcast and talking-head edits.","P"],
+["Natron",G+"NatronGitHub/Natron","Node-based compositing and VFX.","Green screen and effects.","VFX for music videos and ads.","C"],
+["Blender",G+"blender/blender","3D modelling, animation and a video editor.","3D product renders and logo intros.","Animated intros, 3D ads.","C"],
+["Motion Canvas",G+"motion-canvas/motion-canvas","Animations written in TypeScript.","Uses the code skills you have.","Explainer videos.","P"],
+["Manim",G+"ManimCommunity/manim","Math and tech animations in Python.","Explain tech concepts visually.","Educational YouTube content.","P"],
+["Remotion",G+"remotion-dev/remotion","Make videos with React code.","Generate videos from data automatically.","Automated video products. Companies above 3 people need a paid license.","S"]]},
+{id:"audio",name:"Audio, music and voice",blurb:"Record, mix, transcribe and separate sound.",items:[
+["Audacity",G+"audacity/audacity","Audio recording and editing.","Clean up voice recordings.","Podcast editing, voice-overs.","C"],
+["Ardour",G+"Ardour/ardour","Professional digital audio workstation.","Record the church choir properly.","Music recording and mixing.","C"],
+["LMMS",G+"LMMS/lmms","Beat making and music production.","Fits your music goals.","Beats, jingles, intro music.","C"],
+["MuseScore",G+"musescore/MuseScore","Music notation and sheet music.","Write parts for choir members.","Arranging and transcription.","C"],
+["faster-whisper",G+"SYSTRAN/faster-whisper","Fast offline speech-to-text.","Subtitles and meeting notes offline.","Transcription and subtitle services.","P"],
+["Whisper",G+"openai/whisper","OpenAI's open speech recognition model.","The model behind most transcription tools.","Transcription in many languages.","P"],
+["Ultimate Vocal Remover",G+"Anjok07/ultimatevocalremovergui","AI separation of vocals and instruments.","Backing tracks for choir practice.","Karaoke and instrumental tracks.","P"],
+["Kokoro",G+"hexgrad/kokoro","Small, high-quality text-to-speech.","Voice your videos without a mic.","Voice-overs, audiobooks.","P"],
+["Audiobookshelf",G+"advplyr/audiobookshelf","Self-hosted audiobook and podcast server.","Your own audio library.","Host audio content for a church or school.","C"]]},
+{id:"web",name:"Web frontend",blurb:"Your website side hustle: frameworks, UI kits and animation.",items:[
+["Tailwind CSS",G+"tailwindlabs/tailwindcss","Utility-first CSS framework.","Build custom designs fast.","Every client site.","P"],
+["shadcn/ui",G+"shadcn-ui/ui","Copy-paste React components.","Polished dashboards for your apps.","SaaS and admin UIs.","P"],
+["daisyUI",G+"saadeghi/daisyui","Ready Tailwind components and themes.","Landing pages in hours.","Quick business sites.","P"],
+["Bootstrap",G+"twbs/bootstrap","Classic responsive CSS framework.","Huge template ecosystem.","Simple sites and admin panels.","P"],
+["Astro",G+"withastro/astro","Fast content sites with little JavaScript.","Ideal for church and business sites.","Fast, cheap-to-host sites.","P"],
+["Next.js",G+"vercel/next.js","Full-stack React framework.","You already deploy to Vercel.","Web apps and SaaS.","P"],
+["Vite",G+"vitejs/vite","Fast frontend build tool.","Base for React, Vue, Svelte.","Faster development.","P"],
+["Svelte",G+"sveltejs/svelte","Compiler-based UI framework.","Less code than React.","Interactive sites.","P"],
+["Vue",G+"vuejs/core","Approachable UI framework.","Easy to learn after JavaScript.","Client apps.","P"],
+["Alpine.js",G+"alpinejs/alpine","Tiny JavaScript for HTML interactivity.","Menus and tabs without React.","Interactive static sites.","P"],
+["htmx",G+"bigskysoftware/htmx","Dynamic pages from HTML attributes.","Pairs with PHP backends.","Simple dynamic business apps.","P"],
+["GSAP",G+"greensock/GSAP","Pro animation library, free including plugins.","Cinematic scroll heroes.","Premium websites at higher prices.","S"],
+["Motion",G+"motiondivision/motion","Animation for React and JavaScript.","Smooth UI transitions.","Polished apps.","P"],
+["Three.js",G+"mrdoob/three.js","3D graphics in the browser.","3D product viewers.","Interactive 3D sites.","P"],
+["Swiper",G+"nolimits4web/swiper","Touch sliders and carousels.","Galleries and testimonials.","Product sliders.","P"],
+["Lighthouse",G+"GoogleChrome/lighthouse","Speed, SEO and accessibility audits.","Prove your sites are fast.","Sell audits and speed fixes.","P"]]},
+{id:"cms",name:"CMS and site builders",blurb:"Let clients edit their own content after you hand over.",items:[
+["WordPress",G+"WordPress/WordPress","The world's most-used CMS.","The easiest sell locally.","Business sites plus maintenance plans.","C"],
+["Ghost",G+"TryGhost/Ghost","Blogging and paid newsletters.","Content sites with memberships.","Blogs, media, paid newsletters.","P"],
+["Strapi",G+"strapi/strapi","Headless CMS with admin panel.","Content backend for Next.js sites.","Custom sites with editable content.","P"],
+["Payload",G+"payloadcms/payload","Headless CMS inside Next.js.","One codebase, admin included.","Client-editable custom sites.","P"],
+["Directus",G+"directus/directus","Instant admin app and API over any SQL database.","Admin panels for your systems.","Internal tools. Paid license above $5M revenue.","S"],
+["Hugo",G+"gohugoio/hugo","Very fast static site generator.","Sites that cost nothing to host.","Docs and brochure sites.","P"],
+["GrapesJS",G+"GrapesJS/grapesjs","Drag-and-drop page builder framework.","Build your own site builder.","A Wix-style product.","P"],
+["Puck",G+"measuredco/puck","Visual editor for React pages.","Clients rearrange sections themselves.","Editable landing pages.","P"],
+["Decap CMS",G+"decaporg/decap-cms","Git-based CMS for static sites.","Edit Astro or Hugo sites in a browser.","Low-cost editable sites.","P"]]},
+{id:"backend",name:"Backend and APIs",blurb:"Frameworks and ready-made backends to ship apps faster.",items:[
+["Supabase",G+"supabase/supabase","Postgres, auth, storage and realtime in one.","Backend for PulseDesk or Scopewise.","Ship SaaS without building auth.","P"],
+["Appwrite",G+"appwrite/appwrite","Self-hostable backend platform.","Backend for mobile apps.","Client app backends.","P"],
+["PocketBase",G+"pocketbase/pocketbase","A whole backend in one file.","Tiny apps on a cheap VPS.","Low-cost client apps.","P"],
+["Express",G+"expressjs/express","Minimal Node.js web framework.","You already know Node.js.","REST APIs.","P"],
+["Fastify",G+"fastify/fastify","Fast Node.js framework.","Higher-performance APIs.","APIs for busy apps.","P"],
+["NestJS",G+"nestjs/nest","Structured Node.js framework.","Good fit for ticketing and asset systems.","Enterprise systems.","P"],
+["Hono",G+"honojs/hono","Tiny framework for edge platforms.","Cheap serverless APIs.","Low-cost APIs.","P"],
+["Laravel",G+"laravel/laravel","Full PHP framework.","Uses your PHP and MySQL skills.","Business systems on cheap hosting.","P"],
+["FastAPI",G+"fastapi/fastapi","Fast Python API framework.","AI features in Python.","AI-powered APIs.","P"],
+["Django",G+"django/django","Batteries-included Python framework.","Admin panel for free.","Data-heavy web apps.","P"],
+["Prisma",G+"prisma/prisma","Type-safe database toolkit.","Fewer database bugs.","Faster builds.","P"],
+["Drizzle ORM",G+"drizzle-team/drizzle-orm","Lightweight TypeScript ORM.","SQL-like and fast.","Faster builds.","P"],
+["Better Auth",G+"better-auth/better-auth","Authentication for TypeScript.","Logins, roles, 2FA.","Secure apps.","P"],
+["Keycloak",G+"keycloak/keycloak","Single sign-on server.","Company-wide logins.","SSO setups.","P"],
+["BullMQ",G+"taskforcesh/bullmq","Background job queues.","Send SMS and emails in background.","Reliable apps.","P"],
+["Meilisearch",G+"meilisearch/meilisearch","Instant search engine.","Search bars for shops.","Directories, shops.","P"],
+["Hoppscotch",G+"hoppscotch/hoppscotch","API testing, a Postman alternative.","Test your APIs.","API QA work.","P"],
+["Bruno",G+"usebruno/bruno","Offline API client stored in Git.","Keep API tests in repos.","API QA work.","P"]]},
+{id:"db",name:"Databases and data tools",blurb:"Store data and manage it without paying for licences.",items:[
+["PostgreSQL",G+"postgres/postgres","The standard open-source relational database (mirror).","Default database for serious apps.","Every app you build.","P"],
+["MySQL Server",G+"mysql/mysql-server","Popular relational database (mirror).","You already use MySQL.","PHP projects.","C"],
+["SQLite",G+"sqlite/sqlite","Embedded database in one file (mirror).","Offline apps.","Small tools.","P"],
+["DuckDB",G+"duckdb/duckdb","Fast analytics database for files.","Query huge CSVs instantly.","Data analysis jobs.","P"],
+["Valkey",G+"valkey-io/valkey","Open Redis fork for caching.","Speed up apps.","Scalable apps.","P"],
+["DBeaver",G+"dbeaver/dbeaver","Database GUI for many engines.","Manage client databases.","Database admin work.","P"],
+["Beekeeper Studio",G+"beekeeper-studio/beekeeper-studio","Friendly SQL editor.","Cleaner daily SQL work.","Database work.","C"],
+["NocoDB",G+"nocodb/nocodb","Spreadsheet interface over a database, an Airtable alternative.","Quick internal tools.","Business databases.","C"],
+["Grist",G+"gristlabs/grist-core","Spreadsheet-database hybrid with Python formulas.","Better Excel for records.","Custom trackers for businesses.","P"]]},
+{id:"office",name:"Word, Excel and office",blurb:"Documents, spreadsheets and presentations without Microsoft licences.",items:[
+["LibreOffice",G+"LibreOffice/core","Full office suite: Writer, Calc, Impress (mirror).","Replace paid Office on client PCs.","Office setup and training.","C"],
+["ONLYOFFICE Desktop",G+"ONLYOFFICE/DesktopEditors","Office suite with strong Word and Excel compatibility.","Opens .docx and .xlsx cleanly.","Office migrations.","C"],
+["Univer",G+"dream-num/univer","Embeddable spreadsheet and document engine.","Excel-like grids inside your apps.","Spreadsheet features in SaaS.","P"],
+["Pandoc",G+"jgm/pandoc","Converts between Word, Markdown, PDF, HTML and more.","Turn your .md docs into Word files.","Document conversion services.","C"],
+["docx (JS)",G+"dolanmiu/docx","Generate Word documents in JavaScript.","Export reports from your apps.","Automated letters and reports.","P"],
+["python-docx",G+"python-openxml/python-docx","Create and edit Word files in Python.","Automate ICT reports.","Report automation.","P"],
+["xlwings",G+"xlwings/xlwings","Control Excel with Python.","Automate spreadsheet work at the office.","Excel automation jobs.","P"],
+["ExcelJS",G+"exceljs/exceljs","Read and write Excel files in Node.js.","Excel exports in your web apps.","Reporting features.","P"],
+["Stirling-PDF",G+"Stirling-Tools/Stirling-PDF","Self-hosted PDF toolkit.","Merge, split, OCR, sign.","Office document services.","C"],
+["Typst",G+"typst/typst","Modern typesetting, a LaTeX alternative.","Beautiful CVs and reports.","Document design.","P"],
+["Overleaf",G+"overleaf/overleaf","Collaborative LaTeX editor.","Academic writing.","Thesis formatting services.","C"],
+["reveal.js",G+"hakimel/reveal.js","HTML presentations.","Slides as web pages.","Interactive pitch decks.","P"],
+["Slidev",G+"slidevjs/slidev","Slides from Markdown for developers.","Tech talk slides.","Presentation design.","P"],
+["Marp",G+"marp-team/marp","Markdown to slide decks.","Quick decks from notes.","Training material.","P"]]},
+{id:"data",name:"Data analysis and dashboards",blurb:"Turn spreadsheets and databases into answers and reports.",items:[
+["JupyterLab",G+"jupyterlab/jupyterlab","Notebooks for code, charts and notes.","Learn data analysis step by step.","Analysis reports for clients.","P"],
+["pandas",G+"pandas-dev/pandas","Python data analysis library.","Clean messy Excel data.","Data cleaning jobs.","P"],
+["Polars",G+"pola-rs/polars","Very fast DataFrame library.","Big datasets on a laptop.","Faster analysis.","P"],
+["Metabase",G+"metabase/metabase","Dashboards and questions over databases.","Dashboards for PulseDesk data.","BI dashboards for companies.","C"],
+["Apache Superset",G+"apache/superset","Enterprise data visualisation platform.","Telecom-scale dashboards.","BI consulting.","P"],
+["Evidence",G+"evidence-dev/evidence","Reports from SQL and Markdown.","Data reports as code.","Monthly client reports.","P"],
+["Streamlit",G+"streamlit/streamlit","Data apps in pure Python.","Quick internal tools.","Data apps for NGOs and firms.","P"],
+["OpenRefine",G+"OpenRefine/OpenRefine","Clean and transform messy data.","Fix inventory data fast.","Data cleaning services.","P"],
+["Orange",G+"biolab/orange3","Visual, no-code data mining.","Learn ML without code.","Analytics workshops.","C"],
+["RStudio",G+"rstudio/rstudio","IDE for R statistics.","Research statistics.","Stats consulting.","C"],
+["Apache ECharts",G+"apache/echarts","Rich interactive charts for the web.","Charts in your dashboards.","Dashboard projects.","P"],
+["Chart.js",G+"chartjs/Chart.js","Simple web charts.","Easy charts in apps.","Reporting features.","P"],
+["Plotly.py",G+"plotly/plotly.py","Interactive Python charts.","Interactive reports.","Analytics deliverables.","P"],
+["scikit-learn",G+"scikit-learn/scikit-learn","Machine learning in Python.","Predictions from data.","Forecasting projects.","P"]]},
+{id:"ai",name:"AI and LLMs",blurb:"Run AI on your own machine or server, with no per-use bill.",items:[
+["Ollama",G+"ollama/ollama","Run open LLMs locally with one command.","Private AI for companies.","Offline AI setups.","P"],
+["llama.cpp",G+"ggml-org/llama.cpp","Runs LLMs on CPUs and small GPUs.","AI on cheap hardware.","Edge AI.","P"],
+["Open WebUI",G+"open-webui/open-webui","ChatGPT-style interface for any model.","Internal AI assistant.","Company chat setups; keep its branding.","S"],
+["Jan",G+"janhq/jan","Offline desktop AI app.","AI on staff laptops.","Offline assistants.","P"],
+["AnythingLLM",G+"Mintplex-Labs/anything-llm","Chat with documents, agents, multi-user.","Bot over Orange policies.","Knowledge bots.","P"],
+["Dify",G+"langgenius/dify","Visual AI app and agent builder.","Build chatbots fast.","AI bots; can't resell as SaaS.","S"],
+["Flowise",G+"FlowiseAI/Flowise","Drag-and-drop LLM flows.","Customer-service bots.","Website chatbots.","P"],
+["LangChain",G+"langchain-ai/langchain","Framework for LLM apps.","AI inside your products.","Custom AI features.","P"],
+["LlamaIndex",G+"run-llama/llama_index","Data framework for RAG.","Search over documents.","Document AI.","P"],
+["Chroma",G+"chroma-core/chroma","Vector database for AI.","Memory for AI apps.","RAG systems.","P"],
+["Qdrant",G+"qdrant/qdrant","Fast vector search engine.","Scalable AI search.","RAG systems.","P"],
+["Crawl4AI",G+"unclecode/crawl4ai","Websites to clean text for AI.","Lead research.","Data collection.","P"],
+["MarkItDown",G+"microsoft/markitdown","Office files and PDFs to Markdown.","Feed documents to AI.","Document pipelines.","P"],
+["browser-use",G+"browser-use/browser-use","AI agents that drive a browser.","Automate web chores.","Automation services.","P"],
+["Aider",G+"Aider-AI/aider","AI pair programmer in the terminal.","Code faster.","Deliver projects faster.","P"],
+["Cline",G+"cline/cline","AI coding agent in VS Code.","Agentic coding.","Faster builds.","P"],
+["Continue",G+"continuedev/continue","AI code assistant for IDEs.","Works with local models.","Faster builds.","P"]]},
+{id:"aimedia",name:"AI images and media",blurb:"Generate visuals and enhance media on your own GPU.",items:[
+["ComfyUI",G+"comfyanonymous/ComfyUI","Node-based image and video generation.","Visuals for clients.","Ad creatives, product shots.","C"],
+["Fooocus",G+"lllyasviel/Fooocus","Simple Midjourney-style image generation.","Easiest AI art start.","Social graphics.","C"],
+["SD WebUI Forge",G+"lllyasviel/stable-diffusion-webui-forge","Stable Diffusion web interface.","Fine control over images.","AI art services.","C"],
+["Real-ESRGAN",G+"xinntao/Real-ESRGAN","AI image and video restoration.","Restore old family photos.","Photo restoration.","P"],
+["GFPGAN",G+"TencentARC/GFPGAN","Face restoration for old photos.","Fix damaged portraits.","Restoration jobs.","P"]]},
+{id:"auto",name:"Automation and bots",blurb:"Connect forms, WhatsApp, email and sheets so work happens by itself.",items:[
+["n8n",G+"n8n-io/n8n","Visual workflow automation with AI nodes.","Automate ICT daily reports.","Client automations; no reselling n8n itself.","S"],
+["Activepieces",G+"activepieces/activepieces","Zapier-style automation, MIT core.","Fewer license limits.","Automation agency work.","P"],
+["Node-RED",G+"node-red/node-red","Flow-based automation, strong for hardware.","IoT and SMS flows.","Device integrations.","P"],
+["Windmill",G+"windmill-labs/windmill","Scripts into workflows and apps.","Internal tools.","Company automations.","C"],
+["Huginn",G+"huginn/huginn","Agents that watch the web.","Price and news alerts.","Monitoring services.","P"],
+["Playwright",G+"microsoft/playwright","Browser automation and testing.","Test your web apps.","Testing and scraping work.","P"],
+["Puppeteer",G+"puppeteer/puppeteer","Control Chrome with Node.js.","PDFs and screenshots.","Automation scripts.","P"],
+["Typebot",G+"baptisteArno/typebot.io","Visual chatbot and form builder.","Lead-capture bots.","Website bots; check its license.","S"],
+["Evolution API",G+"EvolutionAPI/evolution-api","Unofficial WhatsApp API.","WhatsApp alerts.","Bots; numbers can be banned, use Meta's API for serious clients.","C"],
+["Postiz",G+"gitroomhq/postiz-app","Social media scheduling with AI.","Manage client pages.","Social media management.","C"]]},
+{id:"devops",name:"DevOps and hosting",blurb:"One VPS can host dozens of client sites for monthly income.",items:[
+["Coolify",G+"coollabsio/coolify","Self-hosted Vercel/Heroku.","Host all client sites.","Monthly hosting fees.","P"],
+["Dokploy",G+"Dokploy/dokploy","Docker-based deploy platform.","Simpler Coolify alternative.","Hosting income.","S"],
+["CapRover",G+"caprover/caprover","One-click app deployment.","Mature PaaS.","Hosting.","P"],
+["Docker (Moby)",G+"moby/moby","Containers.","Required self-hosting skill.","DevOps work.","P"],
+["Portainer CE",G+"portainer/portainer","Docker management GUI.","Manage servers visually.","Server management.","P"],
+["Caddy",G+"caddyserver/caddy","Web server with automatic HTTPS.","No SSL hassle.","Secure hosting.","P"],
+["Nginx Proxy Manager",G+"NginxProxyManager/nginx-proxy-manager","Domain routing GUI with SSL.","Many domains, one server.","Hosting.","P"],
+["Traefik",G+"traefik/traefik","Reverse proxy for containers.","Advanced routing.","DevOps.","P"],
+["Gitea",G+"go-gitea/gitea","Self-hosted Git server.","Private company repos.","Code hosting setups.","P"],
+["act",G+"nektos/act","Run GitHub Actions locally.","Test CI for free.","CI/CD work.","P"],
+["Ansible",G+"ansible/ansible","Automate server configuration.","Configure many PCs.","Infrastructure jobs.","C"],
+["OpenTofu",G+"opentofu/opentofu","Infrastructure as code.","Cloud setups.","Cloud consulting.","C"],
+["restic",G+"restic/restic","Encrypted backups.","Back up client data.","Backup services.","P"]]},
+{id:"monitor",name:"Monitoring",blurb:"Know before the client calls that something is down.",items:[
+["Uptime Kuma",G+"louislam/uptime-kuma","Uptime monitor with alerts.","Watch client sites.","Monitoring in care plans.","P"],
+["Grafana",G+"grafana/grafana","Dashboards for metrics and logs.","NOC-style screens.","Monitoring projects.","C"],
+["Prometheus",G+"prometheus/prometheus","Metrics collection.","Pairs with Grafana.","Monitoring.","P"],
+["Netdata",G+"netdata/netdata","Real-time server monitoring.","Quick health checks.","Server care.","C"],
+["Zabbix",G+"zabbix/zabbix","Enterprise network monitoring (mirror).","Telecom-style monitoring.","Monitoring contracts.","C"],
+["LibreNMS",G+"librenms/librenms","Network monitoring via SNMP.","Switches and routers.","Network monitoring.","C"]]},
+{id:"network",name:"Networking",blurb:"Tools that match your DHCP, VLAN and AD background.",items:[
+["NetBox",G+"netbox-community/netbox","Network source of truth: IPs, racks, cables.","Document Orange-style networks.","Network documentation.","P"],
+["phpIPAM",G+"phpipam/phpipam","IP address management.","Track subnets and VLANs.","IPAM setups.","C"],
+["GNS3",G+"GNS3/gns3-gui","Network emulator.","Practise CCNA labs free.","Network training.","C"],
+["OPNsense",G+"opnsense/core","Firewall and router OS.","Secure small offices.","Firewall installs.","P"],
+["OpenWrt",G+"openwrt/openwrt","Router firmware.","Upgrade cheap routers.","Wi-Fi setups.","C"],
+["Pi-hole",G+"pi-hole/pi-hole","Network-wide ad and tracker blocking.","Faster office browsing.","Office network add-on.","P"],
+["Headscale",G+"juanfont/headscale","Self-hosted Tailscale control server.","Private VPN for remote staff.","VPN setups.","P"],
+["WireGuard tools",G+"WireGuard/wireguard-tools","Fast modern VPN (mirror).","Secure remote access.","VPN setups.","C"]]},
+{id:"security",name:"Security and ethical hacking",blurb:"Only on systems you own or have written permission to test.",items:[
+["Nmap",G+"nmap/nmap","Network discovery and port scanning.","First step in your Kali labs.","Network assessments.","S"],
+["Wireshark",G+"wireshark/wireshark","Packet analysis (mirror).","Troubleshoot traffic.","Forensics and troubleshooting.","C"],
+["Metasploit",G+"rapid7/metasploit-framework","Exploitation framework.","Course labs.","Authorized pentests.","P"],
+["OWASP ZAP",G+"zaproxy/zaproxy","Web app scanner.","Test your own sites.","Web security audits.","P"],
+["sqlmap",G+"sqlmapproject/sqlmap","SQL injection testing.","Check your PHP apps.","Web testing.","C"],
+["Nuclei",G+"projectdiscovery/nuclei","Template vulnerability scanner.","Fast scans.","Bug bounty.","P"],
+["Subfinder",G+"projectdiscovery/subfinder","Subdomain discovery.","Recon.","Bug bounty.","P"],
+["ffuf",G+"ffuf/ffuf","Web fuzzing.","Find hidden endpoints.","Web testing.","P"],
+["Hashcat",G+"hashcat/hashcat","Password strength testing.","Audit password policy.","Password audits.","P"],
+["BloodHound",G+"SpecterOps/BloodHound","Active Directory attack paths.","Fits your AD skills.","AD security reviews.","P"],
+["Wazuh",G+"wazuh/wazuh","SIEM and endpoint security.","Blue-team monitoring.","Security monitoring.","C"],
+["Suricata",G+"OISF/suricata","Intrusion detection.","Network defence.","IDS setups.","C"],
+["CrowdSec",G+"crowdsecurity/crowdsec","Blocks attacking IPs.","Harden servers.","Server hardening.","P"],
+["Trivy",G+"aquasecurity/trivy","Scan containers and code.","Secure your deploys.","DevSecOps.","P"],
+["Gitleaks",G+"gitleaks/gitleaks","Find leaked secrets in repos.","Protect your GitHub.","Code audits.","P"],
+["Semgrep",G+"semgrep/semgrep","Static code analysis.","Find bugs in code.","Code reviews.","C"],
+["DVWA",G+"digininja/DVWA","Deliberately vulnerable web app.","Legal practice target.","Training.","C"],
+["OWASP Juice Shop",G+"juice-shop/juice-shop","Modern vulnerable app for practice.","Practise web attacks.","Training workshops.","P"]]},
+{id:"privacy",name:"Passwords and privacy",blurb:"Protect yourself and your clients.",items:[
+["KeePassXC",G+"keepassxreboot/keepassxc","Offline password manager.","Store your many logins.","Staff password training.","C"],
+["Bitwarden clients",G+"bitwarden/clients","Password manager apps.","Sync passwords across devices.","Company setups.","C"],
+["Vaultwarden",G+"dani-garcia/vaultwarden","Lightweight Bitwarden server.","Self-host team passwords.","Password manager hosting.","C"],
+["VeraCrypt",G+"veracrypt/VeraCrypt","Disk encryption.","Encrypt client backups.","Data protection.","S"],
+["Cryptomator",G+"cryptomator/cryptomator","Encrypts cloud folders.","Safe Google Drive files.","Privacy setups.","C"]]},
+{id:"mobile",name:"Mobile and desktop apps",blurb:"Reuse your web skills for phones and desktops.",items:[
+["Flutter",G+"flutter/flutter","One codebase for all platforms.","Choir and church apps.","Client mobile apps.","P"],
+["React Native",G+"facebook/react-native","Native apps with React.","Mobile from web skills.","Mobile apps.","P"],
+["Expo",G+"expo/expo","Makes React Native much easier.","Fastest route to Play Store.","Mobile apps.","P"],
+["Capacitor",G+"ionic-team/capacitor","Wrap web apps as mobile apps.","Turn sites into apps.","Cheap app conversions.","P"],
+["Tauri",G+"tauri-apps/tauri","Small desktop apps with web UIs.","Office desktop tools.","Desktop software.","P"],
+["Electron",G+"electron/electron","Desktop apps with web tech.","Cross-platform apps.","Desktop software.","P"],
+["scrcpy",G+"Genymobile/scrcpy","Mirror and control Android from PC.","App demos, phone support.","Support work.","P"],
+["fastlane",G+"fastlane/fastlane","Automates app store releases.","Ship updates faster.","Faster delivery.","P"]]},
+{id:"games",name:"Games and 3D",blurb:"Games, simulations and interactive training.",items:[
+["Godot",G+"godotengine/godot","Full 2D/3D game engine.","Pairs with your racing-sim interest.","Games, training sims.","P"],
+["Phaser",G+"phaserjs/phaser","HTML5 2D game framework.","Browser games in JavaScript.","Ad games, edu games.","P"],
+["Babylon.js",G+"BabylonJS/Babylon.js","3D engine for the web.","3D web experiences.","3D product demos.","P"],
+["Bevy",G+"bevyengine/bevy","Game engine in Rust.","Learn Rust through games.","Indie games.","P"]]},
+{id:"engineering",name:"CAD, electronics and making",blurb:"Engineering design without expensive licences.",items:[
+["FreeCAD",G+"FreeCAD/FreeCAD","Parametric 3D CAD.","Design parts and mounts.","3D printing designs.","C"],
+["OpenSCAD",G+"openscad/openscad","CAD written as code.","Uses your coding brain.","Custom part designs.","C"],
+["LibreCAD",G+"LibreCAD/LibreCAD","2D CAD drafting.","Floor plans, network layouts.","Drafting services.","C"],
+["KiCad","https://gitlab.com/kicad/code/kicad","Circuit and PCB design (GitLab).","Electronics projects.","PCB design.","C"],
+["Fritzing",G+"fritzing/fritzing-app","Breadboard and circuit diagrams.","Teach electronics.","Training.","C"],
+["Arduino IDE",G+"arduino/arduino-ide","Program microcontrollers.","IoT experiments.","IoT prototypes.","C"]]},
+{id:"maps",name:"Maps and GIS",blurb:"Location data for NGOs, government and logistics.",items:[
+["QGIS",G+"qgis/QGIS","Desktop GIS, an ArcGIS alternative.","Mapping for Liberian NGOs.","GIS consulting.","C"],
+["Leaflet",G+"Leaflet/Leaflet","Interactive web maps.","Store locators on sites.","Map features.","P"],
+["MapLibre GL JS",G+"maplibre/maplibre-gl-js","Vector maps in the browser.","Modern map apps.","Map apps.","P"],
+["iD editor",G+"openstreetmap/iD","OpenStreetMap editor.","Map your neighbourhood.","Mapping projects.","P"],
+["Kepler.gl",G+"keplergl/kepler.gl","Large-scale geospatial visualisation.","Visualise coverage data.","Data viz projects.","P"]]},
+{id:"business",name:"Business, ERP and CRM",blurb:"Install and customise these for local businesses.",items:[
+["ERPNext",G+"frappe/erpnext","Full ERP: accounting, stock, HR, assets.","Fixed-asset module to study for C4.","ERP implementations.","C"],
+["Odoo Community",G+"odoo/odoo","Modular business apps.","Huge ecosystem.","Implementations.","C"],
+["Twenty",G+"twentyhq/twenty","Modern CRM.","Sales pipelines.","CRM setups.","C"],
+["Krayin",G+"krayin/laravel-crm","Laravel CRM.","Customise in PHP.","CRM projects.","P"],
+["Chatwoot",G+"chatwoot/chatwoot","Shared inbox for chat, WhatsApp, email.","Support desks.","Customer support setups.","P"],
+["Cal.com",G+"calcom/cal.com","Scheduling, a Calendly alternative.","Booking for clients.","Clinic and salon booking.","C"],
+["Easy!Appointments",G+"alextselegidis/easyappointments","PHP appointment booking.","Runs on cheap hosting.","Booking sites.","C"],
+["Hi.Events",G+"HiEventsDev/hi.events","Event ticketing and check-in.","Concerts and church events.","Ticketing services.","C"],
+["Documenso",G+"documenso/documenso","E-signatures, a DocuSign alternative.","Sign client contracts.","Contract workflows.","C"],
+["DocuSeal",G+"docusealco/docuseal","Document signing and forms.","PDF forms.","Signing setups.","C"],
+["Formbricks",G+"formbricks/formbricks","Surveys and forms.","Customer feedback.","Survey projects.","C"]]},
+{id:"money",name:"Invoicing, accounting and personal finance",blurb:"Get paid, track money and grow it.",items:[
+["Invoice Ninja",G+"invoiceninja/invoiceninja","Invoices, quotes, payments, time tracking.","Bill your website clients.","Run your own hustle professionally.","S"],
+["Akaunting",G+"akaunting/akaunting","Small-business accounting.","Books for small shops.","Bookkeeping setups.","S"],
+["GnuCash",G+"Gnucash/gnucash","Double-entry accounting.","Track business finances.","Bookkeeping.","C"],
+["Actual Budget",G+"actualbudget/actual","Personal envelope budgeting.","Manage hustle income.","Personal finance coaching.","P"],
+["Firefly III",G+"firefly-iii/firefly-iii","Self-hosted personal finance manager.","Track every LRD and USD.","Finance tracking.","C"],
+["Ghostfolio",G+"ghostfolio/ghostfolio","Investment portfolio tracker.","Watch savings grow.","Wealth tracking.","C"]]},
+{id:"shop",name:"Ecommerce",blurb:"Online stores for local sellers.",items:[
+["WooCommerce",G+"woocommerce/woocommerce","Store plugin for WordPress.","Easiest store to sell.","Online shops.","C"],
+["Medusa",G+"medusajs/medusa","Headless commerce engine.","Custom stores in JS.","Marketplaces.","P"],
+["Saleor",G+"saleor/saleor","GraphQL ecommerce platform.","Large stores.","Enterprise shops.","P"],
+["Bagisto",G+"bagisto/bagisto","Laravel ecommerce.","PHP stores.","Multi-vendor shops.","P"]]},
+{id:"marketing",name:"Marketing, SEO and analytics",blurb:"Prove results to clients with numbers.",items:[
+["Plausible",G+"plausible/analytics","Privacy-friendly web analytics.","Simple traffic stats.","Monthly reports.","C"],
+["Umami",G+"umami-software/umami","Lightweight analytics.","Easy self-hosting.","Client reports.","P"],
+["Matomo",G+"matomo-org/matomo","Full analytics suite.","Google Analytics alternative.","Analytics setups.","C"],
+["Listmonk",G+"knadh/listmonk","Newsletter manager.","Email marketing cheaply.","Campaigns.","C"],
+["Mautic",G+"mautic/mautic","Marketing automation.","Lead nurturing.","Campaign management.","C"],
+["SerpBear",G+"towfiqi/serpbear","Google keyword rank tracker.","Track client SEO.","SEO services.","P"],
+["Dub",G+"dubinc/dub","Short links with analytics.","Track campaigns.","Link tracking.","C"]]},
+{id:"support",name:"IT support and helpdesk",blurb:"Close to your day job and your PulseDesk and C4 products.",items:[
+["GLPI",G+"glpi-project/glpi","IT asset management plus helpdesk.","Reference for PulseDesk.","IT department setups.","C"],
+["Snipe-IT",G+"grokability/snipe-it","Hardware and license asset tracking.","Reference for C4 fixed assets.","Asset registers.","C"],
+["Zammad",G+"zammad/zammad","Modern helpdesk.","Ticketing features to study.","Support desks.","C"],
+["FreeScout",G+"freescout-help-desk/freescout","Help Scout alternative in PHP.","Cheap shared inbox.","Support desks.","C"],
+["osTicket",G+"osTicket/osTicket","Classic ticketing system.","Widely used.","Helpdesk setups.","C"],
+["RustDesk",G+"rustdesk/rustdesk","Self-hosted remote desktop.","Remote support.","Paid remote support.","C"],
+["MeshCentral",G+"Ylianst/MeshCentral","Manage many PCs remotely.","Fleet management.","Managed IT.","P"],
+["Ventoy",G+"ventoy/Ventoy","Many ISOs on one USB.","Faster OS installs.","Repair jobs.","C"],
+["PowerToys",G+"microsoft/PowerToys","Windows utilities.","Daily productivity.","Faster work.","P"],
+["Rufus",G+"pbatard/rufus","Bootable USB maker.","Install Windows.","Repair jobs.","C"],
+["Chocolatey",G+"chocolatey/choco","Windows package manager.","Script PC setups.","Bulk installs.","P"]]},
+{id:"docs",name:"Knowledge, notes and projects",blurb:"Organise work and build your troubleshooting archive.",items:[
+["BookStack",G+"BookStackApp/BookStack","Self-hosted wiki.","IT support archive idea.","Knowledge bases.","P"],
+["Docmost",G+"docmost/docmost","Collaborative wiki.","Team documentation.","Docs hosting.","C"],
+["AppFlowy",G+"AppFlowy-IO/AppFlowy","Notion-style workspace.","Plan projects.","Team workspaces.","C"],
+["AFFiNE",G+"toeverything/AFFiNE","Docs, whiteboards and databases.","Visual planning.","Workspaces.","S"],
+["Plane",G+"makeplane/plane","Project management, a Jira alternative.","Manage client projects.","PM setups.","C"],
+["Vikunja",G+"go-vikunja/vikunja","Task manager.","Personal tasks.","Team tasks.","C"],
+["Joplin",G+"laurent22/joplin","Private notes app.","Learning notes.","Productivity.","C"],
+["Logseq",G+"logseq/logseq","Outliner and knowledge graph.","Connect ideas.","Research.","C"],
+["Nextcloud",G+"nextcloud/server","Self-hosted Drive plus office.","Private cloud.","Company cloud setups.","C"],
+["Paperless-ngx",G+"paperless-ngx/paperless-ngx","Scan, OCR and search documents.","Digitise archives.","Document digitisation.","C"]]},
+{id:"comms",name:"Communication",blurb:"Meetings and chat without per-seat fees.",items:[
+["Jitsi Meet",G+"jitsi/jitsi-meet","Video conferencing.","Free meetings.","Hosted meeting rooms.","P"],
+["BigBlueButton",G+"bigbluebutton/bigbluebutton","Virtual classroom.","Online classes.","E-learning setups.","C"],
+["Mattermost",G+"mattermost/mattermost","Team chat, a Slack alternative.","Company chat.","Chat setups.","C"],
+["Rocket.Chat",G+"RocketChat/Rocket.Chat","Team chat and omnichannel.","WhatsApp integration.","Chat setups.","S"],
+["Element Web",G+"element-hq/element-web","Secure Matrix chat client.","Encrypted chat.","Secure comms.","C"]]},
+{id:"writing",name:"Writing and publishing",blurb:"Write, check and publish books, docs and articles.",items:[
+["Zettlr",G+"Zettlr/Zettlr","Markdown writing for long documents.","Write books and reports.","Writing services.","C"],
+["Manuskript",G+"olivierkes/manuskript","Novel and book planning tool.","Plan a book.","Self-publishing.","C"],
+["LanguageTool",G+"languagetool-org/languagetool","Grammar and style checker.","Polish client copy.","Editing services.","C"],
+["Quarto",G+"quarto-dev/quarto-cli","Publish documents, books and sites from Markdown.","Reports with live data.","Technical publishing.","P"],
+["mdBook",G+"rust-lang/mdBook","Books from Markdown.","Your own tech ebook.","Sell ebooks and guides.","P"],
+["Docusaurus",G+"facebook/docusaurus","Documentation websites.","Docs for your products.","Docs sites.","P"]]},
+{id:"books",name:"Books and reading",blurb:"Read, organise and publish books.",items:[
+["Calibre",G+"kovidgoyal/calibre","Ebook library manager and converter.","Organise your ebooks.","Format ebooks for authors.","C"],
+["Standard Ebooks",G+"standardebooks","Carefully produced free public-domain classics.","Free classics, including early psychology and philosophy.","Reading list for growth.","R"],
+["Open Library",G+"internetarchive/openlibrary","Internet Archive's open book catalogue.","Find and borrow books.","Research.","R"],
+["Kavita",G+"Kareadita/Kavita","Self-hosted ebook and comic server.","Personal library server.","School library hosting.","C"],
+["Foliate",G+"johnfactotum/foliate","Clean ebook reader for Linux.","Pleasant reading.","Productivity.","C"],
+["free-programming-books",G+"EbookFoundation/free-programming-books","Free books in many languages.","Free tech learning.","Upskill for free.","R"]]},
+{id:"psych",name:"Psychology and research",blurb:"Run experiments and surveys and analyse results.",items:[
+["PsychoPy",G+"psychopy/psychopy","Build psychology experiments.","Fits your interest in human behaviour.","Research assistance for universities.","C"],
+["jsPsych",G+"jspsych/jsPsych","Behavioural experiments in the browser.","Uses your JavaScript.","Online studies for researchers.","P"],
+["OpenSesame",G+"open-cogsci/OpenSesame","Graphical experiment builder.","No-code studies.","Lab setups.","C"],
+["lab.js",G+"FelixHenninger/lab.js","Online study builder.","Web experiments.","Study building.","P"],
+["JASP",G+"jasp-stats/jasp-desktop","Friendly statistics, an SPSS alternative.","Stats without code.","Stats consulting for students and NGOs.","C"],
+["jamovi",G+"jamovi/jamovi","Spreadsheet-style statistics.","Easy analysis.","Data analysis services.","C"],
+["LimeSurvey",G+"LimeSurvey/LimeSurvey","Professional survey platform.","Research surveys.","Survey projects for NGOs.","C"],
+["Zotero",G+"zotero/zotero","Reference manager.","Organise research.","Thesis formatting help.","C"]]},
+{id:"edu",name:"Education and learning platforms",blurb:"Teach, run courses and study smarter.",items:[
+["Moodle",G+"moodle/moodle","Learning management system.","Schools and training.","LMS setups for schools.","C"],
+["Open edX",G+"openedx/edx-platform","Large-scale course platform.","Online academies.","Course platforms.","C"],
+["Kolibri",G+"learningequality/kolibri","Offline-first learning platform.","Schools with poor internet.","Offline school setups.","P"],
+["Anki",G+"ankitects/anki","Spaced-repetition flashcards.","Memorise certification material.","Study packs.","C"],
+["H5P",G+"h5p/h5p-php-library","Interactive learning content.","Quizzes in Moodle or WordPress.","E-learning content.","C"]]},
+{id:"lang",name:"Translation and language",blurb:"Offline translation and language learning.",items:[
+["LibreTranslate",G+"LibreTranslate/LibreTranslate","Self-hosted translation API.","Translate apps offline.","Translation features.","C"],
+["Argos Translate",G+"argosopentech/argos-translate","Offline translation library.","Python translation.","Localisation work.","P"],
+["Weblate",G+"WeblateOrg/weblate","Translation management.","Localise apps.","Localisation services.","C"]]},
+{id:"church",name:"Church and nonprofit",blurb:"Tools for Morning Star and community groups.",items:[
+["ChurchCRM",G+"ChurchCRM/CRM","Church membership management.","Morning Star members and giving.","Church setups.","P"],
+["CiviCRM",G+"civicrm/civicrm-core","CRM for nonprofits.","NGO donors and events.","NGO implementations.","C"],
+["FreeShow",G+"ChurchApps/FreeShow","Lyrics and slides presentation for worship.","Sunday service screens.","Media ministry setups.","C"]]},
+{id:"learn",name:"Learning repos and lists",blurb:"Find more tools, free APIs and courses.",items:[
+["awesome",G+"sindresorhus/awesome","Index of awesome lists on every topic.","Start here for any subject.","Discover tools.","R"],
+["awesome-selfhosted",G+"awesome-selfhosted/awesome-selfhosted","Thousands of self-hostable apps.","More services to offer.","New offerings.","R"],
+["open-source-alternatives",G+"piotrkulpinski/open-source-alternatives","Open replacements for paid SaaS.","Find free alternatives.","Cut client costs.","R"],
+["public-apis",G+"public-apis/public-apis","Huge list of free APIs.","Build products on them.","Product ideas.","R"],
+["developer-roadmap",G+"kamranahmedse/developer-roadmap","Career roadmaps.","Plan your path.","Career growth.","R"],
+["freeCodeCamp",G+"freeCodeCamp/freeCodeCamp","Free coding curriculum.","Certificates.","Upskilling.","R"],
+["The Odin Project",G+"TheOdinProject/curriculum","Full-stack curriculum.","Project-based learning.","Upskilling.","R"],
+["build-your-own-x",G+"codecrafters-io/build-your-own-x","Rebuild Git, Docker, databases.","Deep understanding.","Senior skills.","R"],
+["project-based-learning",G+"practical-tutorials/project-based-learning","Tutorials that build real projects.","Portfolio pieces.","Portfolio.","R"],
+["app-ideas",G+"florinpop17/app-ideas","Graded app ideas.","Portfolio projects.","Portfolio.","R"],
+["system-design-primer",G+"donnemartin/system-design-primer","Scalable system design.","Engineer mindset.","Interviews.","R"],
+["Hacker101",G+"Hacker0x01/hacker101","Free web security course.","Bug bounty start.","Bug bounty.","R"],
+["HackTricks",G+"HackTricks-wiki/hacktricks","Pentesting knowledge base.","Course companion.","Pentesting.","R"],
+["PayloadsAllTheThings",G+"swisskyrepo/PayloadsAllTheThings","Payload reference.","Lab cheat sheet.","Pentesting.","R"]]}
+];
+
+const LIC={P:"Permissive",C:"Copyleft",S:"Read terms",R:"Resource"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let saved=new Set(),cat="all",onlySaved=false;
+try{saved=new Set(JSON.parse(localStorage.getItem("ot-saved")||"[]"))}catch(e){}
+const persist=()=>{try{localStorage.setItem("ot-saved",JSON.stringify([...saved]))}catch(e){};$("nSaved").textContent=saved.size};
+const all=CATS.flatMap(c=>c.items.map(i=>({c,n:i[0],u:i[1],w:i[2],r:i[3],m:i[4],l:i[5]})));
+$("nTools").textContent=all.length;$("nCats").textContent=CATS.length;persist();
+
+$("chips").innerHTML=[["all","All"],...CATS.map(c=>[c.id,c.name])].map(([id,n])=>`<button data-c="${id}" aria-pressed="${id==="all"}">${esc(n)}</button>`).join("");
+
+function rows(){
+ const q=$("q").value.trim().toLowerCase(),l=$("lic").value;
+ return all.filter(t=>(cat==="all"||t.c.id===cat)&&(!l||t.l===l)&&(!onlySaved||saved.has(t.n))&&(!q||[t.n,t.w,t.r,t.m,t.c.name].join(" ").toLowerCase().includes(q)));
+}
+function draw(){
+ const r=rows();
+ $("count").textContent=`Showing ${r.length} of ${all.length} tools`;
+ if(!r.length){$("list").innerHTML=`<p class="empty">No tools match. Clear the search or pick All.</p>`;return}
+ $("list").innerHTML=CATS.filter(c=>r.some(t=>t.c===c)).map(c=>`<section class="cat" id="${c.id}"><div class="cathead"><h2>${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div>${r.filter(t=>t.c===c).map(t=>`<div class="row"><button aria-expanded="false"><h3>${esc(t.n)}</h3><span class="what">${esc(t.w)}</span><span class="tag ${t.l}">${LIC[t.l]}</span></button><div class="detail"><div><h4>Why it fits you</h4><p>${esc(t.r)}</p></div><div><h4>How to earn with it</h4><p>${esc(t.m)}</p></div><div class="acts"><a href="${esc(t.u)}" target="_blank" rel="noopener">Open repository</a><button data-s="${esc(t.n)}" aria-pressed="${saved.has(t.n)}">${saved.has(t.n)?"Saved":"Save"}</button></div></div></div>`).join("")}</section>`).join("");
+}
+$("list").addEventListener("click",e=>{
+ const s=e.target.closest("[data-s]");
+ if(s){const n=s.dataset.s;saved.has(n)?saved.delete(n):saved.add(n);persist();s.setAttribute("aria-pressed",saved.has(n));s.textContent=saved.has(n)?"Saved":"Save";if(onlySaved)draw();return}
+ const b=e.target.closest(".row>button");
+ if(b){const row=b.parentElement,o=row.classList.toggle("open");b.setAttribute("aria-expanded",o)}
+});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;for(const x of $("chips").children)x.setAttribute("aria-pressed",x===b);draw()});
+$("q").addEventListener("input",draw);$("lic").addEventListener("change",draw);
+$("savedBtn").addEventListener("click",e=>{onlySaved=!onlySaved;e.currentTarget.setAttribute("aria-pressed",onlySaved);draw()});
+addEventListener("claude:export",e=>e.detail.setRows("#list",all.map(t=>({Category:t.c.name,Tool:t.n,"What it does":t.w,"Why it fits":t.r,"How to earn":t.m,License:LIC[t.l],Link:t.u}))));
+draw();
+}
+</script>
+</body>
+</html>
