@@ -1,5 +1,7 @@
 # Deployment
 
+Live: https://gbanja.github.io/open-toolbox/
+
 ## GitHub Pages
 1. Repo **Settings > Pages**.
 2. Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.

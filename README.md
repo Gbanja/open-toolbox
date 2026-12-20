@@ -9,11 +9,15 @@
 ![Categories](https://img.shields.io/badge/categories-36-3de0ff?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-eef2ff?style=for-the-badge)
 
-[**Live site**](https://gbanja.github.io/open-toolbox/) · [Developer Codebook](docs/codebook/index.html) · [Add a tool](docs/ADDING_TOOLS.md)
+<a href="https://gbanja.github.io/open-toolbox/"><img src="https://img.shields.io/badge/%E2%96%B6%20Open%20the%20live%20site-gbanja.github.io%2Fopen--toolbox-ff2e7e?style=for-the-badge" alt="Open the live site"></a>
+
+**Live site: [https://gbanja.github.io/open-toolbox/](https://gbanja.github.io/open-toolbox/)**
+
+[Developer Codebook](https://gbanja.github.io/open-toolbox/docs/codebook/) · [Add a tool](docs/ADDING_TOOLS.md)
 
 <br>
 
-<img src="docs/images/hero.jpg" alt="Open Toolbox hero: a glowing 3D constellation where every node is a tool category" width="100%">
+<a href="https://gbanja.github.io/open-toolbox/"><img src="docs/images/hero.jpg" alt="Open Toolbox hero: a glowing 3D constellation where every node is a tool category. Click to open the live site." width="100%"></a>
 
 </div>
 
@@ -64,7 +68,11 @@ Graphic design · UI/UX · Video · Audio and voice · Web frontend · CMS · Ba
 - Saved favourites, kept in your browser
 - Respects reduced-motion settings; the list still works if the 3D library can't load
 
-## Run it
+## Try it live
+
+Open **[https://gbanja.github.io/open-toolbox/](https://gbanja.github.io/open-toolbox/)** in any browser, on desktop or phone. Nothing to install.
+
+## Run it locally
 
 No build step and no dependencies to install.
 
@@ -74,13 +82,13 @@ cd open-toolbox
 # open index.html in your browser
 ```
 
-To publish it with GitHub Pages, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+The live site is served by GitHub Pages from the `main` branch. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Documentation
 
 | File | What's inside |
 | --- | --- |
-| [docs/codebook/index.html](docs/codebook/index.html) | Interactive Developer Codebook: architecture, file atlas, walkthroughs, quiz |
+| [Developer Codebook](https://gbanja.github.io/open-toolbox/docs/codebook/) | Interactive Developer Codebook: architecture, file atlas, walkthroughs, quiz |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the page is built |
 | [docs/ADDING_TOOLS.md](docs/ADDING_TOOLS.md) | Add tools, AI tools and categories |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | GitHub Pages and Vercel |
